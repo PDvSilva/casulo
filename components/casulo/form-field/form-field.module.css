@@ -1,0 +1,51 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.field { display: grid; align-content: start; min-width: 0; }
+.label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--casulo-space-3); margin-bottom: var(--casulo-space-2); color: var(--casulo-foreground); font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); }
+.field[data-disabled] .label { color: var(--casulo-text-muted); }
+.marker { color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); font-weight: 400; }
+
+/* Native controls take the same shape as Input, Textarea and Select, so a field looks the same with or without the wrapper. */
+.control { position: relative; display: grid; min-width: 0; }
+.control > :is(input, textarea, select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--casulo-control-height-md); margin: 0; padding: 0 var(--casulo-space-3); border: 1px solid var(--casulo-border-strong); border-radius: var(--casulo-radius-control); background: var(--casulo-surface); color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); outline: none; transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.control > textarea { min-height: 104px; padding: var(--casulo-space-3); resize: vertical; }
+.control > select { padding-right: var(--casulo-space-10); appearance: none; cursor: pointer; }
+.control > select:has(option[value=""]:checked) { color: var(--casulo-text-muted); }
+.control > :is(input, textarea)::placeholder { color: var(--casulo-text-muted); }
+@media (hover: hover) and (pointer: fine) { .control > :is(input, textarea, select):hover:not(:disabled, :focus, [aria-invalid="true"]) { border-color: var(--casulo-text-muted); } }
+.control > :is(input, textarea, select):focus { border-color: var(--casulo-foreground); }
+.control > :is(input, textarea, select)[aria-invalid="true"] { border-color: var(--casulo-danger); }
+.control > :is(input, textarea, select):disabled { cursor: not-allowed; opacity: .55; background: var(--casulo-surface-muted); }
+/* A composed control that brings its own field, such as Select with label="", drops its empty label so FormField's label leads.
+   Its trigger takes the same border, focus and invalid states as the native controls. */
+.control label:empty { display: none; }
+.control [role="combobox"] { min-height: var(--casulo-control-height-md); border-color: var(--casulo-border-strong); border-radius: var(--casulo-radius-control); }
+@media (hover: hover) and (pointer: fine) { .control [role="combobox"]:hover:not([data-disabled], [aria-invalid="true"], :focus) { border-color: var(--casulo-text-muted); } }
+.control [role="combobox"]:is(:focus, [data-state="open"]) { border-color: var(--casulo-foreground); }
+.control [role="combobox"][aria-invalid="true"] { border-color: var(--casulo-danger); }
+.chevron { position: absolute; top: 50%; right: var(--casulo-space-3); color: var(--casulo-text-muted); pointer-events: none; transform: translateY(-50%); }
+
+/* The footer always holds one line, so a message appearing never pushes the form down. Longer messages open on a spring. */
+.footer { display: flex; align-items: flex-start; gap: var(--casulo-space-3); padding-top: var(--casulo-space-2); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.messageSlot { flex: 1; min-width: 0; min-height: calc(var(--casulo-text-xs) * 1.4); }
+.messageStack { display: grid; }
+.message { display: flex; grid-area: 1 / 1; align-items: flex-start; gap: 6px; min-width: 0; margin: 0; color: var(--casulo-text-muted); }
+/* Centers the 14px icon on the first 1.4 line of xs text. */
+.message > svg { flex: 0 0 auto; margin-top: calc((var(--casulo-text-xs) * 1.4 - 14px) / 2); }
+.message[data-tone="error"] { color: var(--casulo-danger); }
+.message[data-tone="success"] { color: var(--casulo-success); }
+.message > span { min-width: 0; overflow-wrap: anywhere; }
+
+.count { display: inline-flex; flex: 0 0 auto; align-items: baseline; color: var(--casulo-text-muted); font-variant-numeric: tabular-nums; transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.count[data-state="near"] { color: var(--casulo-foreground); }
+.count[data-state="over"] { color: var(--casulo-danger); }
+.countValue { display: inline-flex; justify-content: flex-end; }
+.countMax { color: var(--casulo-text-muted); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .control > :is(input, textarea, select), .count { transition: none; } }
+
+:root .control > :is(input, textarea, select) { font-size: var(--casulo-text-field); }
+:root .control > :is(input, textarea, select):focus:not([aria-invalid="true"]) { border-color: var(--casulo-link-accent); }
+@media (pointer: coarse), (max-width: 640px) {
+  :root .control > :is(input, select) { min-height: 44px; }
+}

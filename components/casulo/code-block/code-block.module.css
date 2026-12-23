@@ -1,0 +1,50 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.block { width: 100%; min-width: 0; max-width: 100%; overflow: hidden; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-panel); background: var(--casulo-surface); }
+.header { display: flex; min-height: calc(var(--casulo-control-height-sm) + 16px); align-items: center; justify-content: space-between; gap: var(--casulo-space-3); border-bottom: 1px solid var(--casulo-border-subtle); padding: var(--casulo-space-2) var(--casulo-space-3) var(--casulo-space-2) var(--casulo-space-4); background: var(--casulo-surface-raised); }
+/* Baseline alignment keeps the smaller mono language label on the file name's baseline; the icon centres on its own. */
+.file { display: flex; min-width: 0; align-items: baseline; gap: var(--casulo-space-2); color: var(--casulo-text-secondary); font-family: var(--casulo-font-body); font-size: var(--casulo-text-sm); font-weight: 500; letter-spacing: var(--casulo-tracking-body); line-height: var(--casulo-leading-body); }
+.file > svg { flex: none; align-self: center; color: var(--casulo-text-muted); }
+.filename { position: relative; min-width: 0; overflow: hidden; color: var(--casulo-foreground); }
+/* Changing text stacks old and new words in one cell; reserve spans hold the widest label so the cell never snaps. */
+.swap { display: inline-grid; min-width: 0; white-space: nowrap; }
+.swap > span, .swapStack > span { grid-area: 1 / 1; min-width: 0; }
+.swapStack { display: grid; min-width: 0; }
+.swapText { display: block; overflow: hidden; text-overflow: ellipsis; }
+.reserve { visibility: hidden; }
+.sizer { position: absolute; top: 0; left: 0; white-space: nowrap; visibility: hidden; pointer-events: none; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.language { flex: none; color: var(--casulo-text-muted); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: var(--casulo-text-xs); font-weight: 400; }
+.language::before { content: "·"; margin-right: var(--casulo-space-2); color: var(--casulo-border-strong); }
+/* The source area follows its content height on a spring. Before it measures, a collapsed block clips from CSS. */
+.viewport { --code-collapsed: calc(var(--code-lines, 0) * var(--casulo-text-sm) * 1.7 + var(--casulo-space-5) * 2); overflow: hidden; }
+.pre { position: relative; overflow: auto; margin: 0; padding: var(--casulo-space-5); color: var(--casulo-foreground); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: var(--casulo-text-sm); font-variant-ligatures: none; line-height: 1.7; tab-size: 2; white-space: pre; }
+/* Block so new source can rise in with a transform; inline code ignores transforms. */
+.code { display: block; }
+.expand { width: 100%; }
+.chevron { display: grid; flex: none; place-items: center; color: var(--casulo-text-muted); }
+/* Each role has contrast in both themes; color supports, but never replaces, source text. */
+.comment { color: var(--casulo-text-muted); font-style: italic; }
+.string { color: oklch(46% .13 150); }
+.number { color: oklch(50% .14 55); }
+.keyword { color: oklch(48% .15 285); }
+.type { color: oklch(46% .13 230); }
+.function { color: oklch(43% .12 25); }
+.property { color: oklch(44% .12 85); }
+.tag { color: oklch(46% .13 230); }
+.punctuation { color: var(--casulo-text-secondary); }
+:global(:root:is([data-theme="dark"], .dark)) .string { color: oklch(77% .15 150); }
+:global(:root:is([data-theme="dark"], .dark)) .number { color: oklch(80% .14 75); }
+:global(:root:is([data-theme="dark"], .dark)) .keyword { color: oklch(78% .16 285); }
+:global(:root:is([data-theme="dark"], .dark)) .type { color: oklch(79% .13 230); }
+:global(:root:is([data-theme="dark"], .dark)) .function { color: oklch(80% .13 25); }
+:global(:root:is([data-theme="dark"], .dark)) .property { color: oklch(79% .12 85); }
+:global(:root:is([data-theme="dark"], .dark)) .tag { color: oklch(79% .13 230); }
+@media (hover: hover) and (pointer: fine) { .expand:hover { background: var(--casulo-surface-muted); color: var(--casulo-foreground); } .expand:hover .chevron { color: var(--casulo-foreground); } }
+@media (max-width: 420px) { .header { padding-left: var(--casulo-space-3); } .viewport { --code-collapsed: calc(var(--code-lines, 0) * var(--casulo-text-xs) * 1.7 + var(--casulo-space-4) * 2); } .pre { padding: var(--casulo-space-4); font-size: var(--casulo-text-xs); } }
+@media (prefers-reduced-motion: reduce) { .expand { transition: none; } }
+
+:root .block .tag, :root .block .keyword { color: var(--casulo-link-accent); }
+:root .block { min-width: 0; max-width: 100%; }
+
+/* Casulo: the edge clips an outline drawn outside, so keyboard focus is drawn inside. */
+:root .pre { --casulo-focus-outline-offset: -2px; border-radius: 0 0 var(--casulo-radius-panel) var(--casulo-radius-panel); }

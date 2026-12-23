@@ -1,0 +1,42 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* A flat row on the surface. Pressed options sink into a tinted fill, unlike a segmented control's raised pill on a sunken track. */
+.group { --tg-h: 36px; --tg-gap: 2px; --tg-pad: 3px; --tg-radius: calc(var(--casulo-radius-control) - var(--tg-pad)); --tg-fill: color-mix(in oklab, var(--casulo-control-on) 11%, var(--casulo-surface)); isolation: isolate; display: inline-flex; max-width: 100%; align-items: center; gap: var(--tg-gap); padding: var(--tg-pad); border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-control); background: var(--casulo-surface); }
+.sm { --tg-h: 28px; }
+.md { --tg-h: 36px; }
+.group[aria-disabled="true"] { opacity: .52; }
+:global(:root:is([data-theme="dark"], .dark)) .group { --tg-fill: color-mix(in oklab, var(--casulo-control-on) 14%, var(--casulo-surface)); }
+
+.item { position: relative; display: inline-flex; min-width: var(--tg-h); height: var(--tg-h); flex: 0 0 auto; align-items: center; justify-content: center; border: 0; border-radius: var(--tg-radius); padding: 0 10px; background: transparent; color: var(--casulo-text-secondary); font: inherit; font-size: var(--casulo-text-sm); font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.sm .item { padding: 0 8px; font-size: var(--casulo-text-xs); }
+.item:disabled { cursor: not-allowed; opacity: .45; }
+@media (hover: hover) and (pointer: fine) {
+  .item:hover:not(:disabled) { color: var(--casulo-foreground); }
+  .item[data-state="off"]:hover:not(:disabled) { background: var(--casulo-surface-muted); }
+}
+.item[data-state="on"] { color: var(--casulo-foreground); }
+.item:focus-visible { color: var(--casulo-foreground); background: var(--casulo-surface-muted); }
+.item[data-state="on"]:focus-visible { background: transparent; }
+
+/* Label and icon give a small press; the item box itself never scales, so neighbours stay put. */
+.content { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; transition: transform var(--casulo-duration-spring) var(--casulo-ease-spring); }
+.content svg { flex: none; width: 16px; height: 16px; stroke-width: 1.75; }
+.sm .content svg { width: 14px; height: 14px; }
+.item:active:not(:disabled) .content { transform: scale(var(--casulo-press-scale, .96)); transition-duration: var(--casulo-duration-fast); transition-timing-function: var(--casulo-ease-standard); }
+
+/* Single: Motion moves one fill between options. Multiple: every option owns a fill that fades and settles in place. */
+.fill { position: absolute; z-index: 0; inset: 0; border-radius: var(--tg-radius); background: var(--tg-fill); pointer-events: none; }
+.group[data-type="multiple"] .fill { opacity: 0; transform: scale(.86); transition: opacity var(--casulo-duration-fast) var(--casulo-ease-standard), transform var(--casulo-duration-spring) var(--casulo-ease-spring), right var(--casulo-duration-standard) var(--casulo-ease-standard), left var(--casulo-duration-standard) var(--casulo-ease-standard), border-radius var(--casulo-duration-standard) var(--casulo-ease-standard); }
+.group[data-type="multiple"] .item[data-state="on"] .fill { opacity: 1; transform: none; }
+/* Neighbours that are both on join into one shape across the gap. */
+.group[data-type="multiple"] .item[data-state="on"]:has(+ .item[data-state="on"]) .fill { right: calc(var(--tg-gap) * -1); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.group[data-type="multiple"] .item[data-state="on"] + .item[data-state="on"] .fill { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .content, .group[data-type="multiple"] .fill { transition: opacity var(--casulo-duration-instant) var(--casulo-ease-standard), color var(--casulo-duration-instant) var(--casulo-ease-standard), background-color var(--casulo-duration-instant) var(--casulo-ease-standard); }
+  .group[data-type="multiple"] .fill, .item:active:not(:disabled) .content { transform: none; }
+}
+
+:root .group { --tg-radius: max(8px, calc(var(--casulo-radius-control) - var(--tg-pad) - 1px)); --tg-fill: var(--casulo-accent-soft); }
+:root .item[data-state="on"] { color: var(--casulo-link-accent); }
+:root .content svg { stroke-width: 1.6; }
+@media (pointer: coarse) { :root .group { --tg-h: 44px; flex-wrap: wrap; } }

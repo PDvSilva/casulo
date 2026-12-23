@@ -1,0 +1,84 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.toolbar { position: relative; display: flex; min-height: var(--casulo-control-height-lg); align-items: flex-start; justify-content: space-between; gap: var(--casulo-space-4); padding: var(--casulo-space-3) var(--casulo-space-4); border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-panel); background: var(--casulo-surface); }
+/* The frame springs to the chip list height, so a new line of chips opens the toolbar instead of snapping it. */
+.frame { min-width: 0; flex: 1; }
+.chips { position: relative; display: flex; min-width: 0; min-height: var(--casulo-control-height-sm); flex-wrap: wrap; align-items: center; gap: var(--casulo-space-2); }
+/* The slot clips with a pill radius while it opens, so a growing chip reads as a pill stretching out, never as a hard cut. */
+.actions .slot { --slot-space: var(--casulo-space-3); }
+.slot { margin-right: calc(-1 * var(--slot-gap, 0) * var(--slot-space, var(--casulo-space-2))); display: inline-flex; max-width: 100%; min-width: 0; flex: none; border-radius: var(--casulo-radius-pill); }
+/* --slot-moving is 1 while the slot animates: the chip then ignores the slot width instead of squeezing. */
+.chip { display: inline-flex; max-width: calc(100% + var(--slot-moving, 0) * 100vw); flex: none; min-height: var(--casulo-control-height-sm); align-items: center; gap: var(--casulo-space-2); padding: 0 var(--casulo-space-2) 0 var(--casulo-space-3); border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-pill); background: var(--casulo-surface-muted); color: var(--casulo-text-secondary); font-size: var(--casulo-text-xs); }
+.chipLabel { overflow-x: clip; overflow-y: visible; text-overflow: ellipsis; white-space: nowrap; }
+.value { color: var(--casulo-foreground); font-weight: 500; }
+.separator { color: var(--casulo-text-secondary); font-weight: 400; }
+.morphText { position: relative; display: inline-flex; overflow-x: clip; overflow-y: visible; white-space: nowrap; vertical-align: bottom; }
+.morphValue { display: inline-block; flex: none; white-space: nowrap; }
+.measure { position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap; pointer-events: none; }
+.chip button { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border: 0; border-radius: var(--casulo-radius-pill); background: transparent; color: var(--casulo-text-muted); cursor: pointer; transition: background var(--casulo-duration-fast) var(--casulo-ease-standard), color var(--casulo-duration-fast) var(--casulo-ease-standard), transform var(--casulo-duration-spring) var(--casulo-ease-spring); }
+.chip button:active { transform: scale(var(--casulo-press-scale, .96)); transition-duration: var(--casulo-duration-fast), var(--casulo-duration-fast), var(--casulo-duration-instant); transition-timing-function: var(--casulo-ease-standard), var(--casulo-ease-standard), var(--casulo-ease-standard); }
+.empty { position: absolute; top: 0; bottom: 0; left: 0; display: flex; max-width: 100%; align-items: center; overflow: hidden; color: var(--casulo-text-muted); font-size: var(--casulo-text-sm); white-space: nowrap; pointer-events: none; }
+.actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: var(--casulo-space-3); }
+.clear { min-height: var(--casulo-control-height-sm); padding: 0 var(--casulo-space-3); border: 0; border-radius: var(--casulo-radius-control); background: transparent; color: var(--casulo-text-muted); font: inherit; font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); white-space: nowrap; cursor: pointer; transition: background var(--casulo-duration-fast) var(--casulo-ease-standard), color var(--casulo-duration-fast) var(--casulo-ease-standard), transform var(--casulo-duration-spring) var(--casulo-ease-spring); }
+.clearText { display: block; }
+.clear:active { transform: scale(var(--casulo-press-scale-icon, .97)); transition-duration: var(--casulo-duration-fast), var(--casulo-duration-fast), var(--casulo-duration-instant); transition-timing-function: var(--casulo-ease-standard), var(--casulo-ease-standard), var(--casulo-ease-standard); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Add filter: the trigger is transparent and the surface behind it is the button's rounded rectangle.
+   Opening springs that same surface to the panel size, so the button itself becomes the menu. */
+.menu { position: relative; display: inline-flex; flex: none; isolation: isolate; }
+.menu:not([data-state="closed"]) { z-index: 30; }
+.trigger { position: relative; z-index: 1; display: inline-flex; min-height: var(--casulo-control-height-sm); align-items: center; padding: 0 var(--casulo-space-3); border: 1px solid transparent; border-radius: var(--casulo-radius-control); background: transparent; color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.menu[data-state="open"] .trigger { pointer-events: none; }
+.face { display: inline-flex; align-items: center; gap: var(--casulo-space-2); }
+.face svg { flex: none; }
+/* clip, not hidden: focus and scripts cannot scroll the panel inside the growing shape. */
+.surface { position: absolute; top: 0; z-index: 0; box-sizing: border-box; overflow: clip; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-control); background: var(--casulo-surface); transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard), border-radius var(--casulo-duration-spring) var(--casulo-ease-spring), box-shadow var(--casulo-duration-standard) var(--casulo-ease-standard); }
+.menu[data-y="up"] .surface { top: auto; bottom: 0; }
+.menu[data-state="open"] .surface { border-radius: var(--casulo-radius-panel); background: var(--casulo-surface-raised); box-shadow: var(--casulo-shadow-floating); }
+/* The trigger anchors the panel, so a press answers in color and never scales. */
+.menu[data-state="closed"] .trigger:active + .surface { background: color-mix(in oklab, var(--casulo-surface-muted), var(--casulo-border) 55%); }
+@media (hover: hover) and (pointer: fine) {
+  .menu[data-state="closed"] .trigger:hover + .surface { background: var(--casulo-surface-muted); box-shadow: var(--casulo-shadow-resting); }
+}
+.panel { position: absolute; top: 0; left: 0; width: min(var(--filter-menu-width, 16rem), calc(100vw - var(--casulo-space-8))); padding: 6px 6px 6px; outline: none; }
+.menu[data-y="up"] .panel { top: auto; bottom: 0; }
+.menu[data-state="closed"] .panel { visibility: hidden; }
+.head { position: relative; display: flex; height: 32px; align-items: center; padding: 0 var(--casulo-space-2) 0 10px; }
+.menu[data-y="up"] .head { margin-top: 4px; }
+.back { display: grid; width: 28px; height: 28px; flex: none; place-items: center; margin-left: -6px; padding: 0; border: 0; border-radius: var(--casulo-radius-pill); background: transparent; color: var(--casulo-text-secondary); cursor: pointer; transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard), color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.back:active { background: var(--casulo-surface-muted); color: var(--casulo-foreground); }
+.title { position: relative; display: flex; min-width: 0; color: var(--casulo-foreground); font-size: var(--casulo-text-sm); font-weight: 500; letter-spacing: var(--casulo-tracking-body); white-space: nowrap; }
+.heading { display: flex; align-items: center; gap: 2px; }
+.stage { position: relative; margin-top: 2px; }
+.step { width: 100%; }
+.list { position: relative; display: grid; max-height: min(20rem, 55vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.highlight { position: absolute; top: 0; right: 0; left: 0; border-radius: calc(var(--casulo-radius-panel) - 6px); background: color-mix(in oklab, var(--casulo-foreground) 6%, transparent); opacity: 0; pointer-events: none; }
+.item:focus-visible { outline: none; }
+.item { position: relative; display: flex; min-width: 0; min-height: var(--casulo-control-height-sm); align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: calc(var(--casulo-radius-panel) - 6px); background: transparent; color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); letter-spacing: var(--casulo-tracking-body); text-align: left; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.itemIcon { display: inline-flex; min-width: 16px; flex: none; align-items: center; justify-content: center; color: var(--casulo-text-secondary); }
+.itemLabel { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itemMeta { display: inline-flex; min-width: 0; flex: none; align-items: center; gap: 6px; max-width: 50%; color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); font-variant-numeric: tabular-nums; }
+.metaValue { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hint { min-width: 2ch; text-align: right; }
+.check { display: inline-flex; width: 15px; color: var(--casulo-foreground); opacity: 0; }
+.check[data-on] { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .chip button:hover { background: var(--casulo-border); color: var(--casulo-foreground); }
+  .clear:hover { background: var(--casulo-surface-muted); color: var(--casulo-foreground); }
+  .back:hover { background: var(--casulo-surface-muted); color: var(--casulo-foreground); }
+}
+/* In a column the frame must size from its height, not a zero flex basis, or its spring is ignored and a new line of chips snaps. */
+@media (max-width: 520px) { .toolbar { align-items: stretch; flex-direction: column; } .frame { flex: none; } .actions { justify-content: flex-end; } }
+@media (prefers-reduced-motion: reduce) { .chip button, .clear, .surface, .back { transition: none; } .chip button:active, .clear:active { transform: none; } }
+
+:root .menu .trigger.trigger { border-color: transparent; background: transparent; box-shadow: none; border-radius: var(--casulo-radius-control); }
+:root .chip { border-color: color-mix(in oklab, var(--casulo-link-accent) 20%, var(--casulo-border)); background: var(--casulo-accent-soft); border-radius: var(--casulo-radius-control); }
+:root :is(.chip .value, .chip button, .check, .item[aria-checked="true"]) { color: var(--casulo-link-accent); }
+:root .back.back { padding: 0; }
+:root .menu[data-state="closed"] .trigger:hover + .surface { box-shadow: none; }
+@media (pointer: coarse), (max-width: 640px) {
+  :root .toolbar { --casulo-control-height-sm: 44px; }
+  :root :is(.head, .back.back) { height: 44px; }
+  :root :is(.back.back, .chip button) { width: 44px; height: 44px; flex-basis: 44px; }
+  :root .chip { gap: 0; padding-right: 0; }
+}

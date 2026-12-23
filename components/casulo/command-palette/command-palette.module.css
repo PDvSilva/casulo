@@ -1,0 +1,117 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.palette {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--casulo-border);
+  border-radius: var(--casulo-radius-panel);
+  background: var(--casulo-surface);
+  box-shadow: var(--casulo-shadow-floating);
+  transform-origin: top center;
+}
+
+.searchRow {
+  position: relative;
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--casulo-border-subtle);
+  transition: background var(--casulo-duration-fast) var(--casulo-ease-standard);
+}
+
+.searchRow:focus-within { background: var(--casulo-surface-muted); }
+.searchIcon, .itemIcon { display: grid; flex: none; place-items: center; color: var(--casulo-text-muted); }
+.searchIcon { width: 22px; height: 22px; }
+.searchRow input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); }
+.searchRow input::placeholder { color: var(--casulo-text-muted); }
+.searchRow input:focus-visible { outline: none; }
+
+.commandKey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid var(--casulo-border);
+  border-radius: 7px;
+  background: var(--casulo-surface-muted);
+  color: var(--casulo-text-muted);
+  font-family: inherit;
+  font-size: var(--casulo-text-xs);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.commandKey { min-width: 38px; height: 24px; padding: 0 6px; gap: 2px; }
+.closeIcon { display: none; }
+.searchRow .clearButton[hidden] { visibility: hidden; }
+
+/* The frame animates to the list height; the list keeps its own scroll. */
+.resultsFrame { overflow: hidden; }
+.results { position: relative; max-height: 342px; overflow: auto; padding: 6px 8px; }
+.highlight { position: absolute; top: 0; right: 8px; left: 8px; border-radius: 8px; background: var(--casulo-surface-muted); opacity: 0; pointer-events: none; }
+/* Groups are positioned, so the highlight offset is summed through them. */
+.group { position: relative; }
+.group + .group { margin-top: 6px; }
+.groupHeading { display: block; padding: 8px 10px 4px; color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); font-weight: 500; line-height: var(--casulo-leading-body); }
+
+/* One line per result: icon, the title, then its description, with any shortcut keys at the right edge. Every row is the same height. */
+.result { position: relative; display: flex; width: 100%; height: 38px; align-items: center; gap: 10px; border: 0; border-radius: 8px; padding: 0 10px; background: transparent; color: var(--casulo-foreground); font: inherit; text-align: left; cursor: pointer; }
+/* The active row is drawn by the shared highlight; the row itself only brings its icon up to full contrast. */
+.itemIcon { display: grid; width: 16px; height: 16px; flex: none; place-items: center; color: var(--casulo-text-muted); transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.itemIcon svg { width: 16px; height: 16px; }
+.activeResult .itemIcon { color: var(--casulo-foreground); }
+.resultCopy { display: flex; min-width: 0; flex: 1; align-items: baseline; gap: 8px; }
+.resultLabel, .resultDescription { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resultLabel { flex: none; max-width: 100%; color: var(--casulo-foreground); font-size: var(--casulo-text-sm); font-weight: 400; }
+/* The letters that matched the query carry the weight; the rest of the label stays regular. */
+.match { background: none; color: inherit; font-weight: 500; }
+.resultDescription { min-width: 0; color: var(--casulo-text-secondary); font-size: var(--casulo-text-xs); }
+.shortcut { display: flex; flex: none; gap: 3px; margin-left: auto; }
+.shortcut kbd { display: inline-grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border: 1px solid var(--casulo-border); border-radius: 5px; background: var(--casulo-surface); color: var(--casulo-text-muted); font-family: inherit; font-size: 11px; font-weight: 500; line-height: 1; }
+.empty { display: grid; justify-items: center; gap: 4px; padding: 26px 12px 28px; text-align: center; }
+.empty > span { display: grid; width: 32px; height: 32px; place-items: center; margin-bottom: 5px; color: var(--casulo-text-muted); }
+.empty strong { max-width: 100%; overflow: hidden; font-size: var(--casulo-text-sm); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.empty small { color: var(--casulo-text-secondary); font-size: var(--casulo-text-xs); }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .searchRow { gap: 8px; padding: 8px 11px; }
+  .results { padding: 6px; }
+  .highlight { right: 6px; left: 6px; }
+  .result { gap: 8px; }
+  .shortcut, .commandKey { display: none; }
+  }
+
+@media (max-width: 340px) {
+    .result { padding-inline: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchRow, .itemIcon, .clearButton, .closeButton { transition: none; }
+}
+
+:root .palette { --inset: var(--casulo-space-2); --inner: max(8px, calc(var(--casulo-radius-panel) - var(--inset))); }
+:root .results { max-height: 264px; padding: var(--inset); }
+:root .result, :root .highlight { border-radius: var(--inner); }
+:root .highlight { background: var(--casulo-accent-soft); }
+:root .result[aria-selected="true"] .itemIcon, :root .result[aria-selected="true"] .resultLabel, :root .match { color: var(--casulo-link-accent); }
+:root .searchRow input { font-size: var(--casulo-text-field); }
+:root .searchRow { gap: var(--casulo-space-1); padding-inline: var(--casulo-space-3); }
+:root .empty { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  :root .commandKey, :root .resultDescription { display: none; }
+  :root .searchRow .clearButton[hidden] { display: none; }
+}
+:root .itemIcon { color: var(--casulo-text-secondary); }
+:root .commandKey { border-radius: 8px; }
+:root .resultLabel { white-space: normal; overflow-wrap: anywhere; }
+:root .result { height: auto; min-height: 38px; padding-block: 6px; }
+@media (max-width: 420px) {
+  :root .escape { display: none; }
+  :root .closeIcon { display: block; }
+  :root .searchRow .closeButton { width: var(--casulo-control-height-sm); padding: 0; }
+  :root .searchRow { gap: 2px; padding-inline: var(--casulo-space-2); }
+}
+:root .shortcut kbd { border-radius: 8px; }

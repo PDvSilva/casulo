@@ -1,0 +1,65 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.card { position: relative; min-width: 0; overflow: hidden; isolation: isolate; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-panel); background: var(--casulo-surface); color: var(--casulo-foreground); transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard), box-shadow var(--casulo-duration-standard) var(--casulo-ease-standard); }
+.card[data-hover] { border-color: var(--casulo-border-strong); }
+.card:has(.trigger:focus-visible) { border-color: var(--casulo-border-strong); }
+.media { position: relative; overflow: hidden; background: var(--casulo-surface-muted); }
+.zoom { display: grid; min-height: 112px; place-items: center; }
+.content { padding: var(--casulo-space-5); }
+/* Fit-content width keeps the title's box the shape of its text, so it scales evenly when it grows into the quick look. */
+.title { width: fit-content; max-width: 100%; margin: 0; font-size: var(--casulo-text-lg); font-weight: 500; letter-spacing: var(--casulo-tracking-body); line-height: 1.3; text-wrap: balance; }
+.trigger { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* The title's hit area stretches over the whole card, so pointing anywhere opens the quick look while the action stays on top. */
+.trigger::after { content: ""; position: absolute; inset: 0; }
+.trigger:focus-visible { outline: none; }
+.description { max-width: 34ch; margin: var(--casulo-space-2) 0 0; color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); text-wrap: pretty; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: var(--casulo-space-3); margin-top: var(--casulo-space-5); }
+.byline { display: flex; flex: 1 1 auto; align-items: center; gap: var(--casulo-space-3); min-width: 0; }
+.avatar { display: grid; flex: none; width: 2rem; height: 2rem; overflow: hidden; border-radius: var(--casulo-radius-pill); background: var(--casulo-surface-muted); }
+.avatar > * { width: 100%; height: 100%; object-fit: cover; }
+/* A shrinkable column, so a narrow footer truncates the byline instead of sliding it under the action. */
+.bylineText { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.meta { overflow: hidden; color: var(--casulo-foreground); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.status { position: relative; overflow: clip visible; color: var(--casulo-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.roll { position: relative; display: block; }
+.line { display: block; overflow: clip visible; text-overflow: ellipsis; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.action { position: relative; z-index: 1; display: flex; flex: none; flex-wrap: wrap; gap: var(--casulo-space-3); }
+
+.overlay { position: fixed; inset: 0; z-index: 50; background: oklch(10% 0 0 / .46); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+/* Centered with auto margins, so transform stays free for the morph. */
+.panel { position: fixed; inset: 0; z-index: 51; width: min(calc(100vw - var(--casulo-space-8)), 30rem); height: fit-content; max-height: calc(100dvh - var(--casulo-space-8)); margin: auto; overflow: hidden auto; overscroll-behavior: contain; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-surface); background: var(--casulo-surface-raised); color: var(--casulo-foreground); box-shadow: var(--casulo-shadow-floating); transition: background-color 300ms var(--casulo-ease-standard), box-shadow 300ms var(--casulo-ease-standard); }
+/* The surface leaves with the card's own look and picks up the floating shade and shadow on the way, so nothing switches on the first frame. */
+@starting-style { .panel { background: var(--casulo-surface); box-shadow: none; } }
+.panel:focus { outline: none; }
+/* Closing: the panel takes the card's box and look, so it lands exactly where the card sits and hands back without a seam. */
+.panel[data-returning] { inset: auto; top: var(--landing-top); left: var(--landing-left); width: var(--landing-width); height: var(--landing-height); max-height: none; margin: 0; overflow: hidden; border-color: var(--casulo-border); background: var(--casulo-surface); box-shadow: none; pointer-events: none; }
+.panel[data-returning] .content { padding: var(--casulo-space-5); }
+.panel[data-returning] .title { font-size: var(--casulo-text-lg); }
+.panel .content { padding: var(--casulo-space-6); }
+.panel .title { font-size: var(--casulo-text-xl); }
+.panel .description { max-width: var(--card-measure, 34ch); }
+/* The slot carries the entrance, so the button's own press answers instantly. */
+.closeSlot { position: absolute; top: var(--casulo-space-4); right: var(--casulo-space-4); z-index: 2; display: grid; }
+.close { display: grid; width: 2rem; height: 2rem; place-items: center; padding: 0; border: 1px solid color-mix(in oklab, var(--casulo-border) 70%, transparent); border-radius: var(--casulo-radius-pill); background: color-mix(in oklab, var(--casulo-surface-raised) 74%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--casulo-foreground); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+@media (hover: hover) and (pointer: fine) { .close:hover { background: var(--casulo-surface-raised); } }
+.details { margin-top: var(--casulo-space-6); padding-top: var(--casulo-space-5); border-top: 1px solid var(--casulo-border); color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); }
+
+/* The close button stays 32px (2rem, not a spacing token, so the compact density never shrinks it); on touch an invisible ring makes the target 40px. */
+@media (pointer: coarse) { .close { position: relative; } .close::after { position: absolute; inset: -4px; content: ""; } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .close { transition-duration: var(--casulo-duration-instant); }
+}
+
+/* v2: 16px inset, 14px title, 24px avatar, tighter footer. */
+:root .content { padding: var(--casulo-space-4); }
+:root .title { font-size: var(--casulo-text-base); line-height: var(--casulo-leading-body); }
+:root .description { margin-top: var(--casulo-space-1); }
+:root .footer { margin-top: var(--casulo-space-4); }
+:root .byline { gap: var(--casulo-space-2); }
+:root .avatar { width: 1.5rem; height: 1.5rem; }
+:root .panel .content { padding: var(--casulo-space-6); }
+:root .panel .title { font-size: var(--casulo-text-xl); }
+/* Closing in v2 takes the v2 card's inset and title size, so the copy lands where the card's own copy sits and nothing moves after the handoff. */
+:root .panel[data-returning] .content { padding: var(--casulo-space-4); }
+:root .panel[data-returning] .title { font-size: var(--casulo-text-base); }
+:root .close { width: 32px; height: 32px; padding: 0; border-radius: var(--casulo-radius-pill); }

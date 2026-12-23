@@ -1,0 +1,7 @@
+<style>
+.casulo-glow,.casulo-glow *{box-sizing:border-box}
+.casulo-glow button{font:500 16px Arial;color:white;padding:15px 26px;border-radius:14px;background:linear-gradient(130deg,#3369fc,#7447ee);border:1px solid #b2caff88;box-shadow:0 0 30px #5155ff75,inset 0 2px 6px #ffffff50;cursor:pointer;transition:.3s}
+.casulo-glow button:hover{transform:translateY(-3px);box-shadow:0 0 44px #636dffb0}
+.casulo-glow button[aria-pressed=true]{background:#145e53}
+</style>
+<div class="casulo-glow"><button aria-pressed="false" onclick="let on=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',!on);this.textContent=on?'✦  Save':'✓  Saved'">✦  Save</button></div>

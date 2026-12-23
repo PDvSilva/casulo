@@ -1,0 +1,34 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* No row gap: grid tracks clamp a negative margin at zero, so a closed message row would still pay the gap. Each row carries its own space instead. */
+.field { display: grid; min-width: 0; }
+.label { margin-bottom: var(--casulo-space-2); color: var(--casulo-foreground); font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); }
+/* Focus answers with the border colour alone (no rings or halos); the field itself never changes size. */
+.input { width: 100%; min-height: var(--casulo-control-height-md); padding: 0 var(--casulo-space-3); border: 1px solid var(--casulo-border-strong); border-radius: var(--casulo-radius-control); background: var(--casulo-surface); color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-field); line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); outline: none; transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.input::placeholder { color: var(--casulo-text-muted); }
+@media (hover: hover) and (pointer: fine) { .input:hover:not(:disabled, [aria-invalid="true"]) { border-color: var(--casulo-foreground); } }
+.input:focus-visible { border-color: var(--casulo-foreground); }
+.input[aria-invalid="true"] { border-color: var(--casulo-danger); }
+.input:disabled { cursor: not-allowed; opacity: .5; background: var(--casulo-surface-muted); }
+/* The row's space is padding inside the clipped slot, so the height animates from a true zero. */
+.messageSlot { display: block; overflow: hidden; }
+.description, .error { display: block; padding-top: var(--casulo-space-2); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.description { color: var(--casulo-text-muted); } .error { color: var(--casulo-danger); }
+/* Words are measured against this box when they pop out to leave, so it must be the positioned parent. */
+.words { position: relative; display: block; }
+.word { display: inline-block; white-space: pre; }
+/* One column per character of a count. Tabular digits keep columns equal, so only a gained or lost digit changes the width. */
+.column { mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); position: relative; display: inline-flex; justify-content: center; font-variant-numeric: tabular-nums; }
+.column > span { display: inline-block; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .input { transition-duration: .01ms; } }
+
+/* v2: softer resting border, a quieter hover, blue focus and a distinct invalid state. */
+:root .label { margin-bottom: 6px; }
+:root .input { padding-inline: var(--casulo-space-3); border-color: var(--casulo-border-strong); }
+@media (hover: hover) and (pointer: fine) { :root .input:hover:not(:disabled, [aria-invalid="true"]) { border-color: color-mix(in oklab, var(--casulo-text-muted) 70%, var(--casulo-border-strong)); } }
+:root .input:focus:not(:disabled, [aria-invalid="true"]) { border-color: var(--casulo-accent); }
+:root .input[aria-invalid="true"] { border-color: var(--casulo-danger); }
+:root .description, :root .error { padding-top: 6px; }
+
+@media (pointer: coarse) { :root .input { min-height: 44px; } }
+:root .word { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }

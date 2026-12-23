@@ -1,0 +1,34 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* Each transition uses the same library Button, which owns the press scale; this file only animates the icon in place. */
+.themeSwitch {
+  position: relative;
+  width: auto;
+  padding-inline: var(--casulo-space-3);
+}
+.iconOnly { width: 38px; min-width: 38px; height: 38px; min-height: 38px; border-radius: 12px; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .themeSwitch:hover:not(:disabled) { border-color: var(--casulo-border-strong); }
+  .iconOnly:hover:not(:disabled) { background: var(--casulo-surface-muted); box-shadow: none; }
+}
+.iconWrap {
+  position: relative;
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+}
+/* Keeping both faces mounted lets a second press reverse the transition. */
+.sun, .moon { grid-area: 1 / 1; display: grid; }
+.moon, .themeSwitch[data-theme="dark"] .sun { opacity: 0; transform: var(--hide); }
+.themeSwitch[data-theme="dark"] .moon { opacity: 1; transform: none; }
+.reveal { --hide: rotate(-30deg) scale(.75); }
+.eclipse { --hide: translateX(5px) scale(.8); }
+.split { --hide: scaleX(.75); }
+.rise { --hide: translateY(6px); }
+.label { white-space: nowrap; }
+:root .themeSwitch:not(.iconOnly) { width: fit-content; }
+:root .iconWrap { color: var(--casulo-link-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .settled .sun, .settled .moon { transition: transform var(--casulo-duration-spring) var(--casulo-ease-spring), opacity var(--casulo-duration-fast) var(--casulo-ease-standard); }
+}

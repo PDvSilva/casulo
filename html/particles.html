@@ -1,0 +1,39 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Particle sculpture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;font:14px Arial,sans-serif;color:white;background:#080e1c;letter-spacing:-.02em}button{cursor:pointer;color:inherit;background:#ffffff0b;border:1px solid #ffffff24;border-radius:20px;padding:8px 14px;font:inherit}button:hover,button[aria-pressed=true]{background:#ffffff23}canvas{width:100%;height:100%;position:absolute;inset:0}nav,header{position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;bottom:18px;z-index:1}header{top:20px;bottom:auto;left:22px;right:22px;justify-content:space-between}small{font:11px monospace;letter-spacing:.1em;color:#bfd0ee}svg{vertical-align:middle}
+body{background:radial-gradient(circle,#21174b,#090a1b 72%)}button{font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<body><canvas></canvas><nav><button>Orbit</button><button>Helix</button><button>Sphere</button></nav><script>
+(()=>(function(scene){
+ const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),{sin,cos,PI}=Math
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ let W,H,active=true,id,last=-100
+ function resize(){W=innerWidth;H=innerHeight;const d=Math.min(1.6,devicePixelRatio);canvas.width=W*d;canvas.height=H*d;c.scale(d,d)}
+ resize()
+ const draw=scene({document,canvas,c,sin,cos,PI,reduced,reset},()=>[W,H])
+ function loop(t){if(!active)return;if(t-last>=40){last=t;c.save();c.clearRect(0,0,W,H);draw(reduced?0:t/1000);c.restore()}if(!reduced)id=requestAnimationFrame(loop)}
+ function reset(){cancelAnimationFrame(id);last=-100;loop(performance.now())}
+ reset();window.addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.casuloActive==='boolean'){active=e.data.casuloActive;reset()}})
+ window.onresize=()=>{resize();c.save();draw(0);c.restore();reset()};if(reduced)window.addEventListener('click',reset)
+ })(function({document,canvas,c,sin,cos,PI,reduced,reset},size){
+ let mode=0,tilt=.5,pts=[]
+ const shapes=[[],[],[]]
+ for(let i=0;i<1600;i++){
+ const a=i/1600*2*PI,b=i*2.39996,h=1-i/800,s=Math.sqrt(1-h*h)
+ shapes[0].push([(0.66+.23*cos(b))*cos(a),(.66+.23*cos(b))*sin(a),.22*sin(b)+.26*sin(a*3)])
+ shapes[1].push([.42*cos(2*a+i%2*PI)+.11*sin(b),h,.42*sin(2*a+i%2*PI)+.11*cos(b)])
+ shapes[2].push([s*cos(b)*.82,h*.82,s*sin(b)*.82])
+ }
+ pts=shapes[0].map(p=>p.slice())
+ document.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{mode=i;document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))};if(!i)b.click()})
+ canvas.onpointermove=e=>tilt=e.clientX/W
+ return t=>{const [W,H]=size()
+ c.translate(W/2,H*.445);c.globalCompositeOperation='lighter'
+ const r=Math.min(W*.41,H*.4),u=t*.38+tilt*2,v=.62+.22*sin(t)
+ for(let i=0;i<pts.length;i++){
+ const p=pts[i];for(let j=0;j<3;j++)p[j]+=(shapes[mode][i][j]-p[j])*(reduced?1:.09)
+ let [x,y,z]=p,X=x*cos(u)-z*sin(u),Z=x*sin(u)+z*cos(u),Y=y*cos(v)-Z*sin(v),k=1+(Z*cos(v)+y*sin(v))*.5
+ c.fillStyle=Y>.3?'#8754fb':Y>-.2?'#bb75ff':'#54caff';c.globalAlpha=.6*k;c.beginPath();c.arc(X*r*k,Y*r*k,k*1.03,0,PI*2);c.fill()
+ }}
+}))()
+</script></body></html>

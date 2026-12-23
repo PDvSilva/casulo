@@ -1,0 +1,9 @@
+<style>
+.casulo-stats,.casulo-stats *{box-sizing:border-box}
+.casulo-stats{background:light-dark(#fff,#131316);border:1px solid light-dark(#0000001f,#ffffff24);border-radius:15px;padding:20px;width:min(264px,90%);box-sizing:border-box;font:15px/1.5 Arial;color:light-dark(#121215,#f2f2f4);display:grid;gap:12px}
+.casulo-stats button{background:light-dark(#141417,#f2f2f4);border:0;border-radius:9px;color:light-dark(#fff,#0b0b0d);font:14px Arial;cursor:pointer;padding:10px}
+.casulo-stats button:hover{background:light-dark(#2b2b31,#fff)}
+.casulo-stats input{accent-color:light-dark(#2f5cec,#7ea2ff)}
+.casulo-stats b{font-size:18px}.casulo-stats div{display:flex;align-items:end;height:55px;gap:5px}.casulo-stats i{flex:1;background:linear-gradient(#4fb0ff,#5257dc);border-radius:3px;height:var(--v)}
+</style>
+<div class="casulo-stats"><b>Visits · <output>1 280</output></b><div><i style="--v:22%"></i><i style="--v:45%"></i><i style="--v:38%"></i><i style="--v:77%"></i><i style="--v:48%"></i><i style="--v:90%"></i><i style="--v:100%"></i></div><button onclick="let old=this.textContent==='Previous week';this.textContent=old?'This week':'Previous week';this.parentNode.querySelector('output').value=old?'940':'1 280';this.previousElementSibling.style.flexDirection=old?'row-reverse':'row'">Previous week</button></div>

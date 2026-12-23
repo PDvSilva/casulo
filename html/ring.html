@@ -1,0 +1,6 @@
+<style>
+.casulo-ring,.casulo-ring *{box-sizing:border-box}
+.casulo-ring button{cursor:pointer;display:grid;place-items:center;padding:0;box-sizing:border-box;width:108px;aspect-ratio:1;border:none;border-radius:50%;font:600 23px Arial;color:light-dark(#121215,#fff);background:radial-gradient(closest-side,light-dark(#fff,#0d0d0f) 82%,transparent 84%),conic-gradient(#3fb9ff,#8557ff var(--p,75%),light-dark(#e2e4eb,#2a2a30) 0);box-shadow:0 0 30px #4135ff1f;transition:.3s}
+.casulo-ring button:hover{scale:1.07}
+</style>
+<div class="casulo-ring"><button aria-label="75%, press to add 25%" onclick="let n=(parseInt(this.textContent)+25)%125;this.textContent=n+'%';this.ariaLabel=n+'%, press to add 25%';this.style.setProperty('--p',n+'%')">75%</button></div>

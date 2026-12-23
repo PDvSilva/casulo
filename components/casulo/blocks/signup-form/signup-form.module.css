@@ -1,0 +1,71 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* Same card, spacing, and control heights as the sign in variants, so the family reads as one flow. */
+.block { container: signup / inline-size; width: min(100%, 432px); min-width: 0; overflow: hidden; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-surface); background: var(--casulo-surface); color: var(--casulo-foreground); font-family: var(--casulo-font-body); letter-spacing: var(--casulo-tracking-body); }
+.viewport { overflow: hidden; }
+.track { position: relative; }
+.step { display: grid; min-width: 0; padding: var(--casulo-space-8); }
+
+.heading { display: grid; gap: var(--casulo-space-2); margin-bottom: var(--casulo-space-6); }
+.heading h2 { margin: 0; font-family: var(--casulo-font-display); font-size: var(--casulo-text-3xl); font-weight: 400; letter-spacing: var(--casulo-tracking-display); line-height: var(--casulo-leading-display); text-wrap: balance; outline: none; }
+.heading p { margin: 0; color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); text-wrap: pretty; }
+.address { color: var(--casulo-foreground); overflow-wrap: anywhere; }
+
+.sso { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--casulo-space-2); }
+.sso .ssoButton { min-width: 0; padding-inline: var(--casulo-space-2); }
+.providerMark { flex: none; }
+.divider { display: flex; align-items: center; gap: var(--casulo-space-3); margin: var(--casulo-space-5) 0; color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); line-height: 1; }
+.divider::before, .divider::after { flex: 1; height: 1px; background: var(--casulo-border); content: ""; }
+
+.form { display: grid; gap: var(--casulo-space-4); }
+.wide { width: 100%; }
+.passwordGroup { display: grid; min-width: 0; }
+/* One stable row under the password: the words change in place and the meter fills beside them. */
+.feedback { display: flex; min-height: 18px; align-items: center; justify-content: space-between; gap: var(--casulo-space-3); margin-top: var(--casulo-space-2); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.feedbackText { position: relative; min-width: 0; flex: 1; color: var(--casulo-text-muted); }
+.feedbackText > span { display: block; }
+.feedbackText[data-error] { color: var(--casulo-danger); }
+.meter { display: flex; flex: none; gap: 3px; }
+.meter span { width: 20px; height: 3px; border-radius: var(--casulo-radius-pill); background: var(--casulo-border); transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.meter span[data-on] { background: var(--casulo-accent); }
+.meter[data-level="1"] span[data-on] { background: var(--casulo-danger); }
+.meter[data-level="2"] span[data-on] { background: var(--casulo-warning); }
+.meter[data-level="4"] span[data-on] { background: var(--casulo-success); }
+
+/* The checkbox keeps a full size hit area; pull it out so the square lines up with the fields. */
+.updates { margin: calc(var(--casulo-space-2) * -1) 0 calc(var(--casulo-space-2) * -1) calc((var(--casulo-control-height-md) - 18px) / -2); }
+.row { overflow: hidden; }
+.submitError { margin: 0; color: var(--casulo-danger); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.legal { margin: var(--casulo-space-4) 0 0; color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); text-wrap: pretty; }
+.textButton { border: 0; padding: 0; background: none; color: var(--casulo-text-secondary); font: inherit; text-decoration: underline; text-decoration-color: var(--casulo-border-strong); text-underline-offset: 3px; cursor: pointer; transition: color var(--casulo-duration-fast) var(--casulo-ease-standard), text-decoration-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+
+.success { display: block; width: 48px; height: 48px; margin-bottom: var(--casulo-space-6); overflow: visible; color: var(--casulo-success); }
+.details { display: grid; margin: 0 0 var(--casulo-space-6); border-top: 1px solid var(--casulo-border); padding: 0; }
+.details div { display: flex; justify-content: space-between; gap: var(--casulo-space-4); border-bottom: 1px solid var(--casulo-border); padding: var(--casulo-space-3) 0; font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); }
+.details dt { color: var(--casulo-text-secondary); }
+.details dd { margin: 0; text-align: right; }
+
+.footer { display: flex; min-height: 48px; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--casulo-space-1) var(--casulo-space-4); border-top: 1px solid var(--casulo-border); padding: var(--casulo-space-3) var(--casulo-space-8); color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.status { position: relative; display: block; min-width: 0; flex: 1 1 12rem; }
+.status > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.switch { color: var(--casulo-text-secondary); white-space: nowrap; }
+.switch .textButton { color: var(--casulo-foreground); font-weight: 500; text-decoration-color: transparent; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .textButton:hover { color: var(--casulo-foreground); text-decoration-color: currentColor; }
+}
+@container signup (max-width: 380px) {
+  .step { padding: var(--casulo-space-6) var(--casulo-space-5); }
+  .heading h2 { font-size: var(--casulo-text-2xl); }
+  .sso .ssoButton { gap: 6px; font-size: var(--casulo-text-xs); }
+  .footer { padding-inline: var(--casulo-space-5); }
+  .meter span { width: 14px; }
+}
+@media (max-width: 480px) { .block { border-radius: var(--casulo-radius-panel); } }
+@media (prefers-reduced-motion: reduce) { .meter span, .textButton { transition: none; } }
+
+:root .block { max-width: 432px; margin-inline: auto; }
+:root .heading h2 { font: 500 var(--casulo-v2-text-title)/1.3 var(--casulo-font-body); letter-spacing: -.02em; overflow-wrap: anywhere; }
+:root .heading p { font-size: var(--casulo-v2-text-body); }
+:root .block .textButton { display: inline; height: auto; min-height: 0; padding: 0; vertical-align: baseline; font-size: inherit; line-height: inherit; color: var(--casulo-link-accent); border-radius: 4px; }
+:root .block .ssoButton { padding-inline: 8px; }

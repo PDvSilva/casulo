@@ -1,0 +1,81 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* ---------------------------------------------- Kbd ---------------------------------------------- */
+
+/* A key cap: a one pixel edge with a slightly heavier bottom, so it reads as a key without a shadow. Held, it drops a pixel and takes the accent. */
+.kbd { display: inline-grid; min-width: 26px; height: 26px; box-sizing: border-box; place-items: center; padding: 0 7px 1px; border: 1px solid var(--casulo-border-strong); border-bottom-width: 2px; border-radius: 8px; background: var(--casulo-surface-raised); color: var(--casulo-foreground); font-family: var(--casulo-font-body); font-size: var(--casulo-text-xs); font-weight: 500; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; transition: transform var(--casulo-duration-spring) var(--casulo-ease-spring), border-color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard), color var(--casulo-duration-fast) var(--casulo-ease-standard), border-bottom-width var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.kbd[data-size="sm"] { min-width: 22px; height: 22px; padding: 0 5px 1px; border-radius: 7px; font-size: var(--casulo-text-xs); }
+.kbd[data-pressed] { transform: translateY(1px); border-color: color-mix(in oklab, var(--casulo-accent) 55%, var(--casulo-border-strong)); border-bottom-width: 1px; background: var(--casulo-accent-subtle); color: var(--casulo-accent-strong); transition-duration: var(--casulo-duration-instant); }
+.kbd[data-tone="warning"] { border-color: color-mix(in oklab, var(--casulo-warning) 55%, var(--casulo-border-strong)); background: color-mix(in oklab, var(--casulo-warning) 12%, var(--casulo-surface-raised)); color: var(--casulo-foreground); }
+.keys { display: inline-flex; flex: none; align-items: center; gap: 4px; }
+
+/* ---------------------------------------------- Recorder ---------------------------------------------- */
+
+.field { display: grid; min-width: 0; font-family: var(--casulo-font-body); letter-spacing: var(--casulo-tracking-body); }
+.label { justify-self: start; margin-bottom: var(--casulo-space-2); color: var(--casulo-foreground); font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); }
+
+.control { position: relative; display: flex; min-width: 0; height: var(--casulo-control-height-md); box-sizing: border-box; align-items: center; border: 1px solid var(--casulo-border-strong); border-radius: var(--casulo-radius-control); background: var(--casulo-surface); transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+@media (hover: hover) and (pointer: fine) { .control[data-state="idle"]:hover { border-color: var(--casulo-foreground); } }
+.control:has(.recorder:focus-visible) { border-color: var(--casulo-foreground); }
+.control[data-state="recording"] { border-color: var(--casulo-accent); background: color-mix(in oklab, var(--casulo-accent) 4%, var(--casulo-surface)); }
+.control[data-state="conflict"] { border-color: var(--casulo-warning); }
+.field[data-disabled] .control { opacity: .5; background: var(--casulo-surface-muted); }
+
+.recorder { display: flex; min-width: 0; height: 100%; flex: 1; align-items: center; padding: 0 6px 0 9px; border: 0; border-radius: var(--casulo-radius-control); background: transparent; color: var(--casulo-foreground); cursor: pointer; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; outline: none; }
+.recorder:disabled { cursor: not-allowed; }
+.row { position: relative; display: flex; min-width: 0; align-items: center; gap: 4px; }
+.chipSlot { display: inline-flex; }
+.placeholder { padding-left: 3px; color: var(--casulo-text-muted); font-size: var(--casulo-text-sm); white-space: nowrap; }
+.placeholder[data-recording] { color: var(--casulo-text-secondary); }
+/* A recording light: steady in reduced motion, a slow breath otherwise. */
+
+.actions { display: flex; flex: none; align-items: center; gap: 2px; padding-right: 4px; }
+
+.messageSlot { position: relative; overflow: hidden; }
+.message { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px var(--casulo-space-3); padding-top: var(--casulo-space-2); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); }
+.message[data-tone="hint"] { color: var(--casulo-text-muted); }
+.message[data-tone="warning"] { color: var(--casulo-text-secondary); }
+.message[data-tone="warning"] .messageText::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 7px 1px 1px; border-radius: 50%; background: var(--casulo-warning); vertical-align: middle; }
+.strong { color: var(--casulo-foreground); font-weight: 500; }
+.messageActions { display: inline-flex; gap: var(--casulo-space-3); }
+
+/* ---------------------------------------------- Cheatsheet ---------------------------------------------- */
+
+.list { container-type: inline-size; display: grid; min-width: 0; gap: var(--casulo-space-3); font-family: var(--casulo-font-body); letter-spacing: var(--casulo-tracking-body); }
+.searchRow { display: flex; height: var(--casulo-control-height-sm); box-sizing: border-box; align-items: center; gap: var(--casulo-space-2); padding: 0 6px 0 12px; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-control); background: var(--casulo-surface); transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.searchRow:focus-within { border-color: var(--casulo-foreground); }
+.searchIcon { flex: none; color: var(--casulo-text-muted); }
+.search { min-width: 0; height: 100%; flex: 1; padding: 0; border: 0; background: transparent; color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); outline: none; -webkit-appearance: none; appearance: none; }
+.search::placeholder { color: var(--casulo-text-muted); }
+.search::-webkit-search-cancel-button { display: none; }
+.count { flex: none; color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); font-variant-numeric: tabular-nums; }
+
+.groups { display: grid; align-items: start; gap: 0 var(--casulo-space-6); }
+@container (min-width: 520px) { .groups { grid-template-columns: 1fr 1fr; } }
+.group { overflow: hidden; margin-inline: -8px; padding-inline: 8px; }
+.groupLabel { margin: 0; padding: var(--casulo-space-3) 0 var(--casulo-space-1); color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); font-weight: 400; }
+.rows { display: grid; margin: 0; padding: 0; list-style: none; }
+.item { overflow: hidden; margin-inline: -8px; }
+/* Rows fade when a held modifier is not in them, and light when their whole combination is down. */
+.itemInner { display: flex; min-height: 36px; align-items: center; justify-content: space-between; gap: var(--casulo-space-3); padding: 0 8px; border-radius: 10px; transition: opacity var(--casulo-duration-standard) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.item + .item .itemInner { box-shadow: inset 0 1px 0 var(--casulo-border-subtle); }
+.item[data-dim] .itemInner { opacity: .38; }
+.item[data-match] .itemInner { background: var(--casulo-accent-subtle); box-shadow: none; }
+.item[data-match] + .item .itemInner { box-shadow: none; }
+.itemLabel { min-width: 0; overflow: hidden; color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); text-overflow: ellipsis; white-space: nowrap; transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.item[data-match] .itemLabel { color: var(--casulo-foreground); }
+.empty { margin: 0; padding: var(--casulo-space-4) 0; color: var(--casulo-text-muted); font-size: var(--casulo-text-sm); }
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kbd, .control, .itemInner { transition-duration: 0ms; }
+  .kbd[data-pressed] { transform: none; }
+}
+
+.recording { flex: none; color: var(--casulo-link-accent); }
+:root .control:has(.recorder:focus-visible), :root .searchRow:focus-within { border-color: var(--casulo-link-accent); }
+@media (pointer: coarse) {
+  .control, .searchRow { height: 46px; }
+  .actions .action, .searchRow .clear { width: 44px; height: 44px; }
+}
+:root .kbd[data-size="sm"] { border-radius: 8px; }

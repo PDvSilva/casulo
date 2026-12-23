@@ -1,0 +1,31 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* The track centers the card and measures the room it may grow into. */
+.track { display: flex; width: 100%; min-width: 0; justify-content: center; }
+.card { width: 100%; max-width: var(--expandable-card-width, 100%); overflow: hidden; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-surface); background: var(--casulo-surface); box-shadow: var(--casulo-shadow-resting); }
+.card[data-expanded="true"] { max-width: var(--expandable-card-expanded-width, var(--expandable-card-width, 100%)); }
+/* Once measured, the width is animated in px, so the CSS cap steps aside and never clamps the morph. */
+.card[data-measured] { max-width: 100%; }
+/* The card clips the header to its corners, so the header's hover fill never changes shape while the card opens or closes. */
+.trigger { display: flex; width: 100%; min-height: 64px; align-items: center; justify-content: space-between; gap: var(--casulo-space-5); border: 0; padding: var(--casulo-space-4) var(--casulo-space-5); background: transparent; color: var(--casulo-foreground); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+@media (hover: hover) and (pointer: fine) { .trigger:hover { background: var(--casulo-surface-muted); } .trigger:hover .arrow { color: var(--casulo-foreground); } }
+.trigger:active { background: var(--casulo-surface-muted); }
+.copy { min-width: 0; }
+.copy strong { display: block; font-size: var(--casulo-text-sm); font-weight: 500; }
+.description { display: block; margin-top: 4px; color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); font-variant-numeric: tabular-nums; }
+.roll { position: relative; display: block; }
+.word { display: inline-block; white-space: pre; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.arrow { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; color: var(--casulo-text-muted); transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.card[data-expanded="true"] .arrow { color: var(--casulo-foreground); }
+/* The divider is an inset line rather than a border, so a collapsed panel is truly zero height and nothing pops at the end of the close. */
+.panel { overflow: hidden; box-shadow: inset 0 1px 0 var(--casulo-border); background: var(--casulo-surface-muted); color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); }
+.panelInner { max-width: none; padding: var(--casulo-space-4) var(--casulo-space-5) var(--casulo-space-5); }
+@media (prefers-reduced-motion: reduce) { .trigger, .arrow { transition: none; } }
+
+:root .card { box-shadow: none; }
+:root .card[data-expanded="true"] .arrow { color: var(--casulo-link-accent); }
+:root .copy { overflow-wrap: anywhere; }
+:root .word { white-space: pre-wrap; max-width: 100%; }
+
+/* Casulo: the edge clips an outline drawn outside, so keyboard focus is drawn inside. */
+:root .trigger { --casulo-focus-outline-offset: -3px; border-radius: var(--casulo-radius-surface); }

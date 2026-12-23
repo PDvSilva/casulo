@@ -1,0 +1,89 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+/* No row gap: grid tracks clamp a negative margin at zero, so a closed message row would still pay the gap. Each row carries its own space instead. */
+/* Steps follow the control height so they keep an even inset under the compact density; the value never drops below --casulo-text-field, so iOS never zooms on focus. */
+.field { --nf-height: var(--casulo-control-height-md); --nf-step: calc(var(--nf-height) - 10px); --nf-inset: 3px; --nf-text: max(var(--casulo-text-base), var(--casulo-text-field)); --nf-width: var(--number-field-width, 196px); --nf-limit: color-mix(in oklab, var(--casulo-warning) 72%, var(--casulo-foreground)); display: grid; min-width: 0; }
+.field[data-size="sm"] { --nf-height: var(--casulo-control-height-sm); --nf-step: calc(var(--nf-height) - 8px); --nf-inset: 3px; --nf-text: max(var(--casulo-text-sm), var(--casulo-text-field)); --nf-width: var(--number-field-width, 164px); }
+.field[data-size="lg"] { --nf-height: var(--casulo-control-height-lg); --nf-step: calc(var(--nf-height) - 10px); --nf-inset: 4px; --nf-text: var(--casulo-text-lg); --nf-width: var(--number-field-width, 228px); }
+:global(:root:is([data-theme="dark"], .dark)) .field { --nf-limit: color-mix(in oklab, var(--casulo-warning) 88%, var(--casulo-foreground)); }
+/* The label row matches the control's width, so the limit note sits over the stepper it answers. */
+.head { display: flex; width: min(100%, var(--nf-width)); align-items: baseline; justify-content: space-between; gap: var(--casulo-space-3); margin-bottom: var(--casulo-space-2); }
+.label { min-width: 0; color: var(--casulo-foreground); font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); }
+.field[data-size="sm"] .label { font-size: var(--casulo-text-xs); }
+.limit { flex: none; color: var(--nf-limit); font-size: var(--casulo-text-xs); font-weight: 500; line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* A scrubbable label says so with its cursor. Vertical pans still scroll the page on touch. */
+.label[data-scrub] { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* A hairline shell. Focus darkens the border only (the library draws no rings); a typed value past a limit tints it with the warning
+   role instead, calm rather than alarming. Set --number-field-width to resize the shell. */
+.control { display: flex; align-items: center; width: min(100%, var(--nf-width)); min-height: var(--nf-height); gap: 2px; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-control); padding: var(--nf-inset); background: var(--casulo-surface); transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-standard) var(--casulo-ease-standard), opacity var(--casulo-duration-fast) var(--casulo-ease-standard); }
+@media (hover: hover) and (pointer: fine) { .control:hover, .field:has(.label[data-scrub]:hover) .control { border-color: var(--casulo-border-strong); } }
+.control[data-scrubbing] { border-color: var(--casulo-foreground); }
+.control:has(input:focus) { border-color: var(--casulo-foreground); }
+.control[data-warn], .control[data-warn]:hover { border-color: color-mix(in oklab, var(--casulo-warning) 55%, var(--casulo-border)); background: color-mix(in oklab, var(--casulo-warning) 5%, var(--casulo-surface)); }
+.control[data-warn]:has(input:focus) { border-color: color-mix(in oklab, var(--casulo-warning) 80%, var(--casulo-border)); }
+.control[data-disabled] { opacity: .5; background: var(--casulo-surface-muted); }
+/* Radius steps in by the shell's inset, so the pressed fill sits concentric with the shell. */
+.step { display: grid; width: var(--nf-step); height: var(--nf-step); flex: 0 0 var(--nf-step); place-items: center; border: 0; border-radius: calc(var(--casulo-radius-control) - var(--nf-inset) - 1px); padding: 0; background: transparent; color: var(--casulo-text-secondary); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard), color var(--casulo-duration-fast) var(--casulo-ease-standard), opacity var(--casulo-duration-standard) var(--casulo-ease-standard); }
+.icon { display: grid; place-items: center; }
+.icon svg { transition: transform var(--casulo-duration-spring) var(--casulo-ease-spring); }
+@media (hover: hover) and (pointer: fine) { .step:hover:not(:disabled, [aria-disabled="true"]) { background: var(--casulo-surface-muted); color: var(--casulo-foreground); } }
+/* Quick press, spring release: the fill deepens and the glyph sinks. A held button stays pressed for as long as it repeats. */
+.step:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) { background: color-mix(in oklab, var(--casulo-foreground) 10%, var(--casulo-surface)); color: var(--casulo-foreground); transition: background-color var(--casulo-duration-instant) var(--casulo-ease-standard), color var(--casulo-duration-instant) var(--casulo-ease-standard); }
+.step:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) svg { transform: scale(.97); transition: transform var(--casulo-duration-instant) var(--casulo-ease-standard); }
+.step:focus-visible { background: var(--casulo-surface-muted); color: var(--casulo-foreground); }
+/* At a limit the button dims and refuses, but stays in the tab order; the limit hint remains available. */
+.step[aria-disabled="true"] { opacity: .32; cursor: not-allowed; }
+.step:disabled { opacity: .35; cursor: not-allowed; }
+.control[data-strain="max"] .step[aria-disabled="true"]:last-child, .control[data-strain="min"] .step[aria-disabled="true"]:first-child { opacity: .6; color: var(--nf-limit); transition: opacity 60ms linear, color 60ms linear; }
+.valueWrap { position: relative; display: flex; min-width: 0; flex: 1; align-self: stretch; align-items: center; justify-content: center; cursor: text; }
+.control[data-disabled] .valueWrap { cursor: not-allowed; }
+/* The number, its prefix, and its suffix travel as one centered group. Tabular digits keep every column the same width. */
+.value { display: inline-flex; align-items: center; white-space: nowrap; color: var(--casulo-foreground); font-size: var(--nf-text); transition: color var(--casulo-duration-standard) var(--casulo-ease-standard); font-weight: 500; line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); font-variant-numeric: tabular-nums; }
+.affix { display: inline-flex; color: var(--casulo-text-secondary); font-weight: 400; }
+.char { display: inline-block; overflow-x: clip; white-space: pre; }
+/* The rolling digits and the real input share one cell. The input only draws the caret and selection; its text is always painted by a span
+   (the digits, or the draft mirror while typing), so the value keeps one weight and position whether it is rolling or being edited. */
+.number { position: relative; display: inline-grid; align-items: center; }
+.display { display: inline-flex; grid-area: 1 / 1; }
+.display[data-hidden] { position: absolute; top: 0; left: 0; visibility: hidden; }
+.mirror { grid-area: 1 / 1; white-space: pre; }
+.input { position: absolute; z-index: 1; top: 0; left: 0; width: calc(100% + 1em); height: 100%; margin: 0; border: 0; padding: 0; background: transparent; color: transparent; caret-color: var(--casulo-foreground); font: inherit; font-variant-numeric: inherit; letter-spacing: inherit; line-height: inherit; text-align: left; outline: none; }
+.input:focus-visible { outline: none; }
+.input::selection { background: color-mix(in oklab, var(--casulo-foreground) 16%, transparent); color: transparent; }
+.input:disabled { cursor: not-allowed; }
+/* Each digit is a wheel whose window reaches a little past the line box and feathers out, so a turning digit fades at the edge instead of being cut.
+   The window clips vertically only: a column opening its width shows its whole digit fading in, never a sliver. */
+.column { --feather: .2em; position: relative; display: inline-block; overflow-x: visible; overflow-y: clip; margin-block: calc(var(--feather) * -1); padding-block: var(--feather); mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--feather) * 1.5), #000 calc(100% - var(--feather) * 1.5), transparent); mask-repeat: repeat-x; mask-clip: no-clip; }
+.symbol { display: inline-block; overflow-x: clip; white-space: pre; }
+/* The row's space is padding inside the clipped slot, so the height animates from a true zero. */
+.messageSlot { display: block; overflow: hidden; }
+.hint { display: block; padding-top: var(--casulo-space-2); color: var(--casulo-text-muted); font-size: var(--casulo-text-xs); line-height: var(--casulo-leading-body); letter-spacing: var(--casulo-tracking-body); font-variant-numeric: tabular-nums; }
+/* Words are measured against their slot when they pop out to leave, so the slot must be the positioned parent. */
+.words { position: relative; display: block; }
+.wordSlot { position: relative; display: inline-block; vertical-align: top; white-space: pre; }
+.wordSizer { position: absolute; top: 0; left: 0; visibility: hidden; white-space: pre; }
+.word { display: inline-block; white-space: pre; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Reduced motion: no travel. The value changes at once and a press at a limit answers with a brief warning tint instead of a strain. */
+@media (prefers-reduced-motion: reduce) {
+  .control, .step { transition: opacity var(--casulo-duration-instant) linear, border-color var(--casulo-duration-instant) linear, background-color var(--casulo-duration-instant) linear; }
+  .step:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) svg, .icon svg { transform: none; transition: none; }
+  .control[data-strain] .value { color: var(--nf-limit); transition: none; }
+}
+
+:root .control:not([data-warn]):focus-within { border-color: var(--casulo-accent); }
+:root .control .step { position: relative; z-index: 2; padding: 0; min-height: var(--nf-step); border-radius: max(8px, calc(var(--casulo-radius-control) - var(--nf-inset) - 1px)); }
+@media (pointer: coarse), (max-width: 640px) {
+  :root .field[data-size] { --nf-step: 44px; --nf-height: 52px; --nf-width: var(--number-field-width, 216px); }
+  :root .valueWrap { min-height: 44px; }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  :root .input { top: 50%; translate: 0 -50%; min-width: 44px; min-height: 44px; }
+}
+
+/* v2 lets the number lead: a size up from body text, with the unit a step quieter and sitting on the number's baseline. */
+:root .field { --nf-text: var(--casulo-text-2xl); }
+:root .field[data-size="sm"] { --nf-text: var(--casulo-text-lg); }
+:root .field[data-size="lg"] { --nf-text: var(--casulo-text-3xl); }
+:root .value { align-items: baseline; line-height: 1.2; }
+:root .affix { font-size: max(var(--casulo-text-field), .75em); }

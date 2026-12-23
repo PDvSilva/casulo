@@ -1,0 +1,21 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.root { display: flex; width: 100%; flex-direction: column; align-items: center; padding: clamp(var(--casulo-space-8), 8vw, var(--casulo-space-12)) var(--casulo-space-5); text-align: center; }
+.icon { position: relative; display: grid; width: var(--casulo-space-12); height: var(--casulo-space-12); place-items: center; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-panel); background: var(--casulo-surface-muted); color: var(--casulo-text-secondary); animation: empty-state-icon var(--casulo-duration-considered) var(--casulo-ease-enter) both; }
+.glyph { display: grid; place-items: center; }
+.frame { width: 100%; max-width: 100%; }
+.copy { display: flow-root; }
+.root h3 { position: relative; margin: var(--casulo-space-5) 0 0; color: var(--casulo-foreground); font-size: var(--casulo-text-base); font-weight: 500; line-height: var(--casulo-leading-body); }
+.root p { position: relative; max-width: 18rem; margin: var(--casulo-space-2) auto 0; color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); }
+/* Centered copy wraps into even lines, so a new description never leaves a single word hanging. */
+.line { display: block; text-wrap: balance; }
+.action { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--casulo-space-3); margin-top: var(--casulo-space-5); }
+/* The icon settles in once when the state first appears; later changes crossfade in place. */
+@keyframes empty-state-icon { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .icon { animation: none; } }
+
+:root .icon { width: auto; height: auto; color: var(--casulo-link-accent); background: none; border: 0; }
+:root .root h3 { margin-top: var(--casulo-space-3); }
+:root .root p { margin-top: var(--casulo-space-1); }
+@media (pointer: coarse), (max-width: 640px) {
+  :root .action button { min-height: 44px; }
+}

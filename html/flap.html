@@ -1,0 +1,30 @@
+<style>
+.casulo-flap,.casulo-flap *{box-sizing:border-box}
+.casulo-flap{display:grid;justify-items:center;gap:26px;font:14px Arial;color:white}
+.casulo-flap div{display:flex;gap:5px;perspective:300px}
+.casulo-flap i{position:relative;width:42px;height:62px;font:600 38px/62px monospace;text-align:center}
+.casulo-flap i:before,.casulo-flap i:after{content:attr(data-c);position:absolute;inset:0;border-radius:8px;white-space:pre;background:linear-gradient(#34343b,#26262c);clip-path:inset(0 0 50.8%)}
+.casulo-flap i:after{background:linear-gradient(#19191d,#222227);clip-path:inset(50.8% 0 0)}
+.casulo-flap i:before{z-index:1}
+.casulo-flap output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.casulo-flap button{height:42px;padding:0 18px;border-radius:10px;border:1px solid light-dark(#00000033,#ffffff33);background:light-dark(#fff,#1b1b1f);color:light-dark(#121215,#f2f2f4);font:14px Arial;cursor:pointer}
+.casulo-flap button:hover{background:light-dark(#ececef,#26262c)}
+@media(max-width:430px){.casulo-flap i{width:36px;height:54px;font:600 32px/54px monospace}}
+</style>
+<div class="casulo-flap" data-n="0"><div aria-hidden="true"><i data-c="L"></i><i data-c="I"></i><i data-c="S"></i><i data-c="B"></i><i data-c="O"></i><i data-c="N"></i></div><output>LISBON</output><button onclick="(function flip(el){
+ const words=['LISBON','TOKYO ','BERLIN','OSLO  '],letters=' ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+ const root=el.closest('.casulo-flap'),n=root.dataset.n=(+root.dataset.n+1)%4,still=matchMedia('(prefers-reduced-motion:reduce)').matches
+ root.querySelector('output').value=words[n].trim()
+ root.querySelectorAll('i').forEach((cell,i)=>{
+ clearInterval(cell.timer)
+ const end=letters.indexOf(words[n][i])
+ let left=still?0:4+i
+ const step=()=>{
+ cell.dataset.c=letters[(end-left+27)%27]
+ if(!still)cell.animate([{transform:'rotateX(82deg)'},{transform:'none'}],{duration:75,pseudoElement:'::before'})
+ if(!left--)clearInterval(cell.timer)
+ }
+ if(!still)cell.timer=setInterval(step,80)
+ step()
+ })
+})(this)">Next departure</button></div>

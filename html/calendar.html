@@ -1,0 +1,61 @@
+<style>
+.casulo-calendar,.casulo-calendar *{box-sizing:border-box}
+.casulo-calendar{width:min(86%,390px);min-width:0;color:light-dark(#121215,#ededf0);font:14px/1.45 Arial;box-sizing:border-box}
+.casulo-calendar button{cursor:pointer;color:inherit;background:none;border:0;padding:0;justify-content:center;font:inherit}
+.casulo-calendar output{color:light-dark(#2a56d6,#a3bcff);float:right;font-variant-numeric:tabular-nums}
+.casulo-calendar footer{display:flex;justify-content:space-between;font-size:12px;color:light-dark(#696974,#a6a6b0);border:0;padding:12px 0 0}
+.casulo-calendar{width:min(94%,290px);background:light-dark(#fff,#131316);border:1px solid light-dark(#0000001f,#ffffff1f);border-radius:18px;padding:15px clamp(8px,4%,15px)}
+.casulo-calendar div{display:flex;align-items:center;margin-bottom:10px}
+.casulo-calendar b{flex:1}
+.casulo-calendar section{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;row-gap:2px}
+.casulo-calendar button{display:grid;place-items:center;justify-self:center;width:min(30px,100%);height:30px;border-radius:50%;font-size:13px}
+.casulo-calendar button:disabled{visibility:hidden}
+.casulo-calendar button:hover{background:light-dark(#ececef,#26262c)}
+.casulo-calendar button[aria-pressed=true]{background:#2f5cec;color:#fff}
+.casulo-calendar div button{width:30px}
+.casulo-calendar button:focus-visible{outline:2px solid light-dark(#2f5cec,#a3bcff);outline-offset:2px}
+.casulo-calendar span{color:light-dark(#696974,#a6a6b0);font-size:12px;margin-bottom:5px}
+</style>
+<div class="casulo-calendar" data-year="2026" data-month="11" data-day="23" onclick="(function pick(el,e){
+ const root=el.closest('.casulo-calendar'),grid=root.querySelector('section')
+ const draw=(month,day)=>{
+ const first=new Date(+root.dataset.year,month,1),y=first.getFullYear(),m=first.getMonth(),last=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7
+ if(day>last)day=last
+ root.dataset.year=y;root.dataset.month=m;root.dataset.day=day
+ root.querySelector('b').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})
+ grid.querySelectorAll('button').forEach((b,i)=>{const n=i-lead+1;b.textContent=n;b.disabled=n<1||n>last;b.tabIndex=n===day?0:-1;b.setAttribute('aria-pressed',n===day)})
+ }
+ const month=+root.dataset.month,day=+root.dataset.day
+ if(e.type==='click'){
+ const b=e.target.closest('button')
+ if(!b)return
+ b.dataset.step?draw(month+ +b.dataset.step,day):draw(month,+b.textContent)
+ return
+ }
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]
+ if(!step||!grid.contains(e.target))return
+ e.preventDefault()
+ const next=new Date(+root.dataset.year,month,day+step);root.dataset.year=next.getFullYear()
+ draw(next.getMonth(),next.getDate());grid.querySelector('[aria-pressed=true]').focus()
+})(this,event)" onkeydown="(function pick(el,e){
+ const root=el.closest('.casulo-calendar'),grid=root.querySelector('section')
+ const draw=(month,day)=>{
+ const first=new Date(+root.dataset.year,month,1),y=first.getFullYear(),m=first.getMonth(),last=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7
+ if(day>last)day=last
+ root.dataset.year=y;root.dataset.month=m;root.dataset.day=day
+ root.querySelector('b').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})
+ grid.querySelectorAll('button').forEach((b,i)=>{const n=i-lead+1;b.textContent=n;b.disabled=n<1||n>last;b.tabIndex=n===day?0:-1;b.setAttribute('aria-pressed',n===day)})
+ }
+ const month=+root.dataset.month,day=+root.dataset.day
+ if(e.type==='click'){
+ const b=e.target.closest('button')
+ if(!b)return
+ b.dataset.step?draw(month+ +b.dataset.step,day):draw(month,+b.textContent)
+ return
+ }
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]
+ if(!step||!grid.contains(e.target))return
+ e.preventDefault()
+ const next=new Date(+root.dataset.year,month,day+step);root.dataset.year=next.getFullYear()
+ draw(next.getMonth(),next.getDate());grid.querySelector('[aria-pressed=true]').focus()
+})(this,event)"><div><b>December 2026</b><button data-step="-1" aria-label="Previous month">‹</button><button data-step="1" aria-label="Next month">›</button></div><section role="group" aria-label="Days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><button disabled tabindex="-1" aria-pressed="false">0</button><button tabindex="-1" aria-pressed="false">1</button><button tabindex="-1" aria-pressed="false">2</button><button tabindex="-1" aria-pressed="false">3</button><button tabindex="-1" aria-pressed="false">4</button><button tabindex="-1" aria-pressed="false">5</button><button tabindex="-1" aria-pressed="false">6</button><button tabindex="-1" aria-pressed="false">7</button><button tabindex="-1" aria-pressed="false">8</button><button tabindex="-1" aria-pressed="false">9</button><button tabindex="-1" aria-pressed="false">10</button><button tabindex="-1" aria-pressed="false">11</button><button tabindex="-1" aria-pressed="false">12</button><button tabindex="-1" aria-pressed="false">13</button><button tabindex="-1" aria-pressed="false">14</button><button tabindex="-1" aria-pressed="false">15</button><button tabindex="-1" aria-pressed="false">16</button><button tabindex="-1" aria-pressed="false">17</button><button tabindex="-1" aria-pressed="false">18</button><button tabindex="-1" aria-pressed="false">19</button><button tabindex="-1" aria-pressed="false">20</button><button tabindex="-1" aria-pressed="false">21</button><button tabindex="-1" aria-pressed="false">22</button><button tabindex="0" aria-pressed="true">23</button><button tabindex="-1" aria-pressed="false">24</button><button tabindex="-1" aria-pressed="false">25</button><button tabindex="-1" aria-pressed="false">26</button><button tabindex="-1" aria-pressed="false">27</button><button tabindex="-1" aria-pressed="false">28</button><button tabindex="-1" aria-pressed="false">29</button><button tabindex="-1" aria-pressed="false">30</button><button tabindex="-1" aria-pressed="false">31</button><button disabled tabindex="-1" aria-pressed="false">32</button><button disabled tabindex="-1" aria-pressed="false">33</button><button disabled tabindex="-1" aria-pressed="false">34</button><button disabled tabindex="-1" aria-pressed="false">35</button><button disabled tabindex="-1" aria-pressed="false">36</button><button disabled tabindex="-1" aria-pressed="false">37</button><button disabled tabindex="-1" aria-pressed="false">38</button><button disabled tabindex="-1" aria-pressed="false">39</button><button disabled tabindex="-1" aria-pressed="false">40</button><button disabled tabindex="-1" aria-pressed="false">41</button></section></div>

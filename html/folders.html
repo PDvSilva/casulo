@@ -1,0 +1,17 @@
+<style>
+.casulo-folders,.casulo-folders *{box-sizing:border-box}
+.casulo-folders{width:min(90%,350px);font:15px/1.5 Arial;color:#fff}
+.casulo-folders form{position:relative;display:flex;padding:0 8px}
+.casulo-folders label{position:relative;padding:11px 18px 20px;margin:9px -4px -9px 0;border-radius:12px 12px 0 0;border:1px solid #ffffff1f;border-bottom:0;cursor:pointer;transition:margin .25s cubic-bezier(.3,1.5,.5,1)}
+.casulo-folders label:nth-of-type(1){background:#2456c9}
+.casulo-folders label:nth-of-type(2){background:#5a3fc4}
+.casulo-folders label:nth-of-type(3){background:#0f6f8f}
+.casulo-folders label:has(:checked){margin-block:0;z-index:1;font-weight:600}
+.casulo-folders label:has(:focus-visible){outline:2px solid white;outline-offset:-5px}
+.casulo-folders input{position:absolute;opacity:0}
+.casulo-folders p{position:relative;z-index:2;min-height:112px;box-sizing:border-box;margin:0;padding:20px;border-radius:14px;background:#2456c9;box-shadow:0 16px 30px light-dark(#1a203a33,#0008);transition:background .25s}
+.casulo-folders form:has(label:nth-of-type(2) :checked)+p{background:#5a3fc4}
+.casulo-folders form:has(label:nth-of-type(3) :checked)+p{background:#0f6f8f}
+@media(prefers-reduced-motion:reduce){.casulo-folders *{transition:none!important}}
+</style>
+<div class="casulo-folders"><form onchange="this.nextElementSibling.textContent=event.target.value"><label><input type="radio" name="folder" value="Book a table in three taps instead of nine." checked>Brief</label><label><input type="radio" name="folder" value="Four routes explored. The second one tested best.">Drafts</label><label><input type="radio" name="folder" value="Signed off. The prototype and notes are attached.">Final</label></form><p aria-live="polite">Book a table in three taps instead of nine.</p></div>

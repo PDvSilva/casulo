@@ -1,0 +1,35 @@
+<style>
+.casulo-punch,.casulo-punch *{box-sizing:border-box}
+.casulo-punch{position:relative;width:min(92%,316px);height:266px;box-sizing:border-box;padding:22px 20px 0;color:#16264f;font:14px/1.4 Arial;filter:drop-shadow(0 16px 22px light-dark(#1a203a3d,#000000a6));transition:transform .16s}
+.casulo-punch:has(label:active){transform:translateY(2px) rotate(-.5deg)}
+.casulo-punch>i{position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 88% 8%,#b9ccff,transparent 42%),linear-gradient(165deg,#f5f8ff,#d6e1ff);mask:radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.125) 116px,var(--h1,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.375) 116px,var(--h2,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.625) 116px,var(--h3,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.875) 116px,var(--h4,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.125) 172px,var(--h5,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.375) 172px,var(--h6,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.625) 172px,var(--h7,#000) 97%,#000),radial-gradient(circle 17px at calc(20px + (100% - 40px)*0.875) 172px,var(--h8,#000) 97%,#000);mask-composite:intersect}
+.casulo-punch>b,.casulo-punch>span,.casulo-punch>output,.casulo-punch>button{position:relative;display:block}
+.casulo-punch>b{font-size:21px;letter-spacing:-.04em}
+.casulo-punch>span{color:#3a4c80}
+.casulo-punch>div{position:absolute;inset:88px 20px auto;display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
+.casulo-punch label{position:relative;display:grid;place-items:center;width:44px;height:56px;cursor:pointer}
+.casulo-punch label:before{content:'';position:absolute;width:34px;height:34px;border-radius:50%}
+.casulo-punch label:has(:checked):before{box-shadow:inset 0 3px 4px #000a,inset 0 0 0 1px #8ea6e6}
+.casulo-punch input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.casulo-punch label i{box-sizing:border-box;width:34px;height:34px;display:grid;place-items:center;border:1.5px dashed #5a74bd;border-radius:50%;font:600 13px Arial;color:#2c4186;pointer-events:none}
+.casulo-punch label:hover i{background:#fff}
+.casulo-punch :checked+i{opacity:0}
+.casulo-punch [data-now]:checked+i{background:#e4ecff;animation:casulo-punch-fall .75s cubic-bezier(.5,0,.85,.6) forwards}
+.casulo-punch label:has(:focus-visible):after{content:'';position:absolute;width:42px;height:42px;border:2px solid #1f45d6;border-radius:50%}
+.casulo-punch>output{position:absolute;left:20px;bottom:19px;font-weight:600}
+.casulo-punch>button{position:absolute;right:20px;bottom:12px;font:14px Arial;color:#1f45d6;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;visibility:hidden}
+.casulo-punch[data-full]>button{visibility:visible}
+.casulo-punch[data-full]{animation:casulo-punch-full .5s}
+.casulo-punch:has(label:nth-child(1) :checked){--h1:transparent}
+.casulo-punch:has(label:nth-child(2) :checked){--h2:transparent}
+.casulo-punch:has(label:nth-child(3) :checked){--h3:transparent}
+.casulo-punch:has(label:nth-child(4) :checked){--h4:transparent}
+.casulo-punch:has(label:nth-child(5) :checked){--h5:transparent}
+.casulo-punch:has(label:nth-child(6) :checked){--h6:transparent}
+.casulo-punch:has(label:nth-child(7) :checked){--h7:transparent}
+.casulo-punch:has(label:nth-child(8) :checked){--h8:transparent}
+@keyframes casulo-punch-fall{0%{opacity:1}18%{opacity:1;transform:translateY(-5px)}100%{opacity:0;transform:translate(16px,150px) rotate(210deg)}}
+@keyframes casulo-punch-full{40%{transform:translateY(-10px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.casulo-punch,.casulo-punch[data-full],.casulo-punch [data-now]:checked+i{animation:none;transition:none;opacity:1}.casulo-punch [data-now]:checked+i{opacity:0}}
+</style>
+<div class="casulo-punch" onchange="const n=this.querySelectorAll('input:checked').length;event.target.dataset.now='';this.toggleAttribute('data-full',n===8);this.querySelector('output').value=n===8?'The next one is on us':n+' of 8'"><i></i><b>Kiln Coffee</b><span>Eight cups, then one on us</span><div><label><input type="checkbox" aria-label="Cup 1" checked><i>1</i></label><label><input type="checkbox" aria-label="Cup 2" checked><i>2</i></label><label><input type="checkbox" aria-label="Cup 3" checked><i>3</i></label><label><input type="checkbox" aria-label="Cup 4"><i>4</i></label><label><input type="checkbox" aria-label="Cup 5"><i>5</i></label><label><input type="checkbox" aria-label="Cup 6"><i>6</i></label><label><input type="checkbox" aria-label="Cup 7"><i>7</i></label><label><input type="checkbox" aria-label="Cup 8"><i>8</i></label></div><output>3 of 8</output><button onclick="const root=this.parentNode;for(const box of root.querySelectorAll('input'))box.checked=false;root.querySelector('input').dispatchEvent(new Event('change',{bubbles:true}));root.querySelector('input').focus()">New card</button></div>

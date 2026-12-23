@@ -1,0 +1,19 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.accordion { width: 100%; border-top: 1px solid var(--casulo-border); }
+.item { border-bottom: 1px solid var(--casulo-border); }
+.header { margin: 0; }
+.trigger { display: flex; width: 100%; min-height: var(--casulo-control-height-lg); align-items: center; justify-content: space-between; gap: var(--casulo-space-5); padding: var(--casulo-space-2) 0; border: 0; background: transparent; color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+@media (hover: hover) and (pointer: fine) { .trigger:hover { color: var(--casulo-text-secondary); } .trigger:hover .icon { color: var(--casulo-foreground); } }
+/* Rotation is driven by a spring in accordion.tsx; CSS only handles color. */
+.icon { display: inline-flex; flex: 0 0 auto; color: var(--casulo-text-muted); transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.trigger[data-state="open"] .icon { color: var(--casulo-foreground); }
+.panel { overflow: hidden; color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); }
+.panelInner { overflow-wrap: anywhere; padding: 0 var(--casulo-space-8) var(--casulo-space-5) 0; }
+.lg .trigger { min-height: 76px; gap: var(--casulo-space-8); padding-block: var(--casulo-space-5); font-size: var(--casulo-text-lg); letter-spacing: var(--casulo-tracking-body); }
+.lg .panel { font-size: var(--casulo-text-base); line-height: 1.65; }
+.lg .panelInner { max-width: 62ch; padding: 0 var(--casulo-space-12) var(--casulo-space-6) 0; }
+@media (max-width: 520px) { .lg .trigger { min-height: 68px; font-size: var(--casulo-text-base); } .lg .panel { font-size: var(--casulo-text-sm); } .lg .panelInner { padding-right: var(--casulo-space-6); } }
+@media (prefers-reduced-motion: reduce) { .trigger, .icon { transition: none; } }
+
+:root .trigger { min-height: 44px; overflow-wrap: anywhere; }
+:root .trigger[data-state="open"] .icon { color: var(--casulo-link-accent); }

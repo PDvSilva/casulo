@@ -1,0 +1,8 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.icon { display: block; flex: none; overflow: visible; }
+
+/* Liked hearts take the like color; it defaults to the danger role, the conventional red of a like. */
+.heart { transition: color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.heart[data-on] { color: var(--icon-morph-like, var(--casulo-danger)); }
+
+:root .heart[data-on] { color: var(--icon-morph-like, var(--casulo-link-accent)); }

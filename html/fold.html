@@ -1,0 +1,17 @@
+<style>
+.casulo-fold,.casulo-fold *{box-sizing:border-box}
+.casulo-fold{width:min(82%,260px);font:14px/1.5 Arial;color:light-dark(#121215,#f2f2f4);perspective:900px}
+.casulo-fold div{position:relative;height:112px;margin-bottom:0;transition:margin .5s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.casulo-fold section{position:absolute;inset:0;box-sizing:border-box;padding:18px;border-radius:14px 14px 0 0;background:linear-gradient(160deg,light-dark(#fff,#26262c),light-dark(#f4f5f9,#19191d));border:1px solid light-dark(#0000001f,#ffffff24);border-bottom:0}
+.casulo-fold b{display:block;font-size:19px;letter-spacing:-.03em;margin-bottom:4px}
+.casulo-fold aside{position:absolute;inset:0;top:100%;height:112px;transform-origin:top;transform-style:preserve-3d;transform:rotateX(180deg);transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.casulo-fold aside>*{position:absolute;inset:0;box-sizing:border-box;padding:18px;backface-visibility:hidden}
+.casulo-fold aside p{margin:0;border-radius:0 0 14px 14px;background:linear-gradient(light-dark(#e3e5ed,#101013),light-dark(#f7f8fb,#1d1d21) 30%);border:1px solid light-dark(#0000001f,#ffffff24);border-top:0;visibility:hidden;transition:visibility .5s}
+.casulo-fold aside b{margin:0;font:600 24px/1.15 Arial;letter-spacing:-.04em;border-radius:0 0 14px 14px;background:linear-gradient(300deg,#2f6bff,#8a4bea);color:#fff;transform:rotateX(180deg);border-radius:14px 14px 6px 6px}
+.casulo-fold button{margin-top:14px;padding:6px 0;background:none;border:0;color:light-dark(#2a56d6,#a3bcff);font:14px Arial;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.casulo-fold:has([aria-expanded=true]) div{margin-bottom:112px}
+.casulo-fold:has([aria-expanded=true]) aside{transform:none}
+.casulo-fold:has([aria-expanded=true]) p{visibility:visible}
+@media(prefers-reduced-motion:reduce){.casulo-fold *{transition:none!important}}
+</style>
+<div class="casulo-fold"><div><section><b>Studio opening</b>Friday 14 May, from 18:00</section><aside><p>Ground floor, blue door. Bring one thing you made yourself.</p><b>You are<br>invited</b></aside></div><button aria-expanded="false" onclick="const open=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!open);this.textContent=open?'Unfold':'Fold'">Unfold</button></div>

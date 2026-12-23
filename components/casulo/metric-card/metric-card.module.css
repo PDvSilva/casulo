@@ -1,0 +1,22 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.card { min-width: 0; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-surface); padding: var(--casulo-space-6); background: var(--casulo-surface); box-shadow: var(--casulo-shadow-resting); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--casulo-space-3); margin-bottom: var(--casulo-space-8); }
+.top span { color: var(--casulo-text-secondary); font-size: var(--casulo-text-sm); }
+.top small { flex: none; font-variant-numeric: tabular-nums; }
+.top small span { color: inherit; font-size: inherit; }
+.card p { margin: var(--casulo-space-4) 0 0; color: var(--casulo-text-muted); font-size: var(--casulo-text-sm); line-height: var(--casulo-leading-body); }
+@media (max-width: 380px) { .card { padding: var(--casulo-space-4); } .top { align-items: flex-start; flex-wrap: wrap; margin-bottom: var(--casulo-space-6); } }
+/* Text swaps: the outgoing copy is popped out of flow so the wrapper never holds both widths. */
+.swap, .swapBlock { position: relative; max-width: 100%; }
+.swap { display: inline-flex; overflow-x: clip; white-space: nowrap; vertical-align: top; }
+.swapBlock { display: block; }
+.swap > .text { display: inline-block; }
+.swapBlock > .text { display: block; }
+.sizer { position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap; pointer-events: none; }
+
+:root .card { box-shadow: none; }
+:root .card p { font-size: var(--casulo-v2-text-caption); }
+:root .card + [role="group"] button[aria-pressed="true"] { color: var(--casulo-link-accent); }
+@media (pointer: coarse), (max-width: 640px) {
+  :root .card + [role="group"] button { min-width: 44px; min-height: 44px; }
+}

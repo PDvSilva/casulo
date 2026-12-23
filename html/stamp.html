@@ -1,0 +1,15 @@
+<style>
+.casulo-stamp,.casulo-stamp *{box-sizing:border-box}
+.casulo-stamp{position:relative;width:min(84%,250px);box-sizing:border-box;padding:20px;display:grid;gap:10px;border-radius:14px;border:1px solid light-dark(#0000001f,#ffffff24);background:linear-gradient(160deg,light-dark(#fff,#1d1d21),light-dark(#f6f6f9,#111114));box-shadow:0 18px 34px light-dark(#1a203a24,#0008);color:light-dark(#121215,#f2f2f4);font:14px Arial}
+.casulo-stamp b{font-size:18px;letter-spacing:-.03em}
+.casulo-stamp span{color:light-dark(#55555f,#a6a6b0);margin-bottom:6px}
+.casulo-stamp i{height:7px;border-radius:4px;background:light-dark(#00000014,#ffffff17)}
+.casulo-stamp i+i{width:84%}
+.casulo-stamp i+i+i{width:56%;margin-bottom:8px}
+.casulo-stamp strong{position:absolute;left:26px;top:74px;padding:7px 14px;border:3px solid;border-radius:9px;color:light-dark(#1d5fe0,#72d3ff);font-size:25px;letter-spacing:-.03em;text-shadow:0 0 18px light-dark(transparent,#3e9cff);transform:rotate(-9deg) scale(1.8);opacity:0;pointer-events:none}
+.casulo-stamp:has([aria-pressed=true]) strong{opacity:1;transform:rotate(-9deg);transition:transform .2s cubic-bezier(.5,0,.9,.4),opacity .12s}
+.casulo-stamp button{display:grid;place-items:center;height:42px;border:0;border-radius:10px;background:light-dark(#141417,#f2f2f4);color:light-dark(#fff,#0b0b0d);font:14px Arial;cursor:pointer}
+.casulo-stamp button:hover{background:light-dark(#2b2b31,#fff)}
+@media(prefers-reduced-motion:reduce){.casulo-stamp strong{transition:none!important}}
+</style>
+<div class="casulo-stamp"><b>Release 2.4</b><span>12 changes, ready for review</span><i></i><i></i><i></i><strong>Approved</strong><button aria-pressed="false" onclick="const on=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',!on);this.textContent=on?'Stamp it':'Remove stamp'">Stamp it</button></div>

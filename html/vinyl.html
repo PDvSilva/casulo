@@ -1,0 +1,20 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vinyl player</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;font:14px Arial,sans-serif;color:white;background:#080e1c;letter-spacing:-.02em}button{cursor:pointer;color:inherit;background:#ffffff0b;border:1px solid #ffffff24;border-radius:20px;padding:8px 14px;font:inherit}button:hover,button[aria-pressed=true]{background:#ffffff23}canvas{width:100%;height:100%;position:absolute;inset:0}nav,header{position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;bottom:18px;z-index:1}header{top:20px;bottom:auto;left:22px;right:22px;justify-content:space-between}small{font:11px monospace;letter-spacing:.1em;color:#bfd0ee}svg{vertical-align:middle}
+body{background:radial-gradient(ellipse at 40% 40%,#653849,#170f23 78%)}main{width:min(74vw,265px,80vh);position:relative}.disc,.album{width:64%;aspect-ratio:1;box-shadow:0 12px 30px #0007}.disc{position:absolute;right:0;border-radius:50%;background:radial-gradient(circle,#111 2%,#ffc587 3% 6%,#da5a2c 7% 26%,transparent 27%),repeating-radial-gradient(circle,#1113 1px,#0009 2px,transparent 3px),conic-gradient(#101019,#55505d,#040407,#111,#625d64,#08080a,#101019);animation:spin 3s linear infinite paused}@keyframes spin{to{transform:rotate(360deg)}}.album{position:relative;overflow:hidden;padding:14px;background:radial-gradient(circle at 54% 60%,#ffe4ac 0 23%,transparent 24%),linear-gradient(155deg,#411847,#ff7040 55%,#ffd772);border-radius:5px}.album:after{content:'';position:absolute;inset:48% -15% -40%;background:repeating-radial-gradient(ellipse at 30% 110%,#1d1029 0 5px,#de5034 6px 7px);transform:rotate(-18deg);border-radius:45%}b{font:italic 26px Georgia}em{display:block;font:8px monospace;letter-spacing:.18em}section{display:flex;align-items:center;justify-content:space-between;margin-top:20px}span{font-size:12px;color:#dabecd}strong{font-size:17px}button{background:white;color:#211126;width:40px;height:40px;padding:0}button:hover{background:#ffbc9b}input{width:100%;height:4px;accent-color:#ff996d;margin:16px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<body><main><div class="disc"></div><div class="album"><b>Solstice</b><em>ANALOG SERIES</em></div><section><div><strong>Solstice</strong><br><span>Studio Casulo</span></div><button aria-label="Play">▶</button></section><input type="range" min="0" max="31" value="0" aria-label="Track position"></main><script>
+(function(){
+ let audio,interval,beat=0
+ const b=document.querySelector('button'),slider=document.querySelector('input')
+ slider.oninput=()=>beat=+slider.value
+ function note(){
+ const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime
+ o.frequency.value=220*2**(([0,7,12,14,15,12,7,3][beat%8]-[0,5,3,7][Math.floor(beat/8)])/12)
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.08,t+.04);gain.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(gain).connect(audio.destination);o.start();o.stop(t+1.2);slider.value=beat;beat=(beat+1)%32
+ }
+ b.onclick=()=>{if(interval){clearInterval(interval);interval=null;audio.suspend()}else{audio??=new AudioContext();audio.resume();note();interval=setInterval(note,280)}
+ b.textContent=interval?'Ⅱ':'▶';b.setAttribute('aria-label',interval?'Pause':'Play');document.querySelector('.disc').style.animationPlayState=interval?'running':'paused'}
+ document.onvisibilitychange=()=>{if(document.hidden&&interval)b.click()}
+})()
+</script></body></html>

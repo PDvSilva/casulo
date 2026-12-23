@@ -1,0 +1,19 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.presence { min-width: 0; }
+.alert { display: flex; align-items: start; gap: var(--casulo-space-3); border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-control); padding: var(--casulo-space-4); background: var(--casulo-surface); box-shadow: var(--casulo-shadow-resting); }
+.icon, .glyph { position: relative; display: grid; flex: 0 0 auto; place-items: center; }
+.icon { width: 18px; height: 18px; margin-top: 1px; }
+.icon svg { display: block; }
+.copy { flex: 1; min-width: 0; }
+.content { position: relative; }
+.title { position: relative; display: block; font-size: var(--casulo-text-sm); font-weight: 500; }
+.line { display: block; }
+.description { position: relative; margin: var(--casulo-space-1) 0 0; color: var(--casulo-text-secondary); font-size: var(--casulo-text-xs); }
+.info .icon { color: var(--casulo-info, var(--casulo-accent)); } .success .icon { color: var(--casulo-success); } .warning .icon { color: var(--casulo-warning); } .danger .icon { color: var(--casulo-danger); }
+.alert .dismiss { width: 32px; flex: none; margin: -7px -7px -7px 0; }
+.copy { overflow-wrap: anywhere; }
+
+/* AnimatePresence pops the outgoing .description out of flow at its measured offset; its margin would then move it as it leaves. */
+.description[data-motion-pop-id] { margin: 0; }
+
+:root button.dismiss { padding-inline: 0; min-width: 32px; }

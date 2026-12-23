@@ -1,0 +1,48 @@
+/*! MIT License. Copyright (c) 2026 Elia Kuratli. Full text: components/casulo/LICENSE */
+.field { position: relative; display: grid; gap: var(--casulo-space-2); min-width: 0; }
+.control { position: relative; min-width: 0; }
+.label { font-size: var(--casulo-text-sm); font-weight: 500; line-height: var(--casulo-leading-body); }
+/* The trigger anchors the menu, so press feedback stays in color; it never scales. */
+.trigger { position: relative; display: flex; width: 100%; min-height: var(--casulo-control-height-md); align-items: center; gap: 8px; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-control); padding: 5px 11px 5px 12px; background: var(--casulo-surface); color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); text-align: left; cursor: pointer; transition: border-color var(--casulo-duration-fast) var(--casulo-ease-standard), background-color var(--casulo-duration-fast) var(--casulo-ease-standard), box-shadow var(--casulo-duration-fast) var(--casulo-ease-standard); }
+@media (hover: hover) and (pointer: fine) { .trigger:hover:not(:disabled) { border-color: var(--casulo-border-strong); background: var(--casulo-surface-muted); } }
+.trigger:active:not(:disabled), .trigger[aria-expanded="true"] { border-color: var(--casulo-border-strong); background: var(--casulo-surface-muted); }
+.trigger:disabled { opacity: .5; cursor: not-allowed; }
+/* The chevron stays pinned to the trailing edge; a selection only reserves room for the clear button beside it, so nothing jumps. */
+.hasClear .chevron { margin-left: 34px; }
+.value { position: relative; display: flex; min-width: 0; min-height: 26px; flex: 1; align-items: center; overflow: hidden; }
+.placeholder, .description { color: var(--casulo-text-muted); }
+/* The placeholder sits outside the flow so the first chip can open its slot from the leading edge. */
+.placeholder { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+/* The slot clips while its width springs open or closed; the chip keeps its natural width so the label never re-truncates mid-flight. */
+.slot { display: flex; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.slot:has(.more) { flex-shrink: 0; }
+.chip, .more { box-sizing: border-box; flex: 0 0 auto; max-width: 9rem; overflow: hidden; margin-right: 5px; border-radius: var(--casulo-radius-pill); padding: 4px 8px; background: var(--casulo-surface-muted); box-shadow: inset 0 0 0 1px var(--casulo-border-subtle); color: var(--casulo-foreground); text-overflow: ellipsis; white-space: nowrap; font-size: var(--casulo-text-xs); transition: background-color var(--casulo-duration-fast) var(--casulo-ease-standard); }
+.trigger[aria-expanded="true"] .chip, .trigger[aria-expanded="true"] .more { background: var(--casulo-surface); }
+@media (hover: hover) and (pointer: fine) { .trigger:hover:not(:disabled) .chip, .trigger:hover:not(:disabled) .more { background: var(--casulo-surface); } }
+.more { display: inline-flex; color: var(--casulo-text-secondary); font-variant-numeric: tabular-nums; }
+.count { display: inline-grid; }
+.count > span { grid-area: 1 / 1; }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.control .clear { position: absolute; inset-block: 0; right: 32px; width: 32px; min-height: 32px; height: 32px; padding: 0; margin-block: auto; border-radius: var(--casulo-radius-pill); }
+@media (hover: hover) and (pointer: fine) { .clear:hover { background: var(--casulo-surface); color: var(--casulo-foreground); } }
+.chevron { flex: 0 0 auto; color: var(--casulo-text-muted); transition: transform var(--casulo-duration-spring) var(--casulo-ease-spring); }
+.trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.description { font-size: var(--casulo-text-xs); }
+.menu { position: absolute; z-index: 80; top: calc(100% + 8px); right: 0; left: 0; overflow: hidden; border: 1px solid var(--casulo-border); border-radius: var(--casulo-radius-panel); padding: 5px; background: var(--casulo-surface-raised); box-shadow: var(--casulo-shadow-floating); transform-origin: top center; will-change: transform, opacity; }
+/* Arrow keys move the highlight often, so it changes almost instantly. Selection is shown by the check, not by weight, so labels never reflow. */
+.option { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-radius: calc(var(--casulo-radius-panel) - 5px); padding: 0 11px; background: transparent; color: var(--casulo-foreground); font: inherit; font-size: var(--casulo-text-sm); text-align: left; cursor: pointer; transition: background-color var(--casulo-duration-instant) var(--casulo-ease-standard), color var(--casulo-duration-instant) var(--casulo-ease-standard); }
+.option > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.option[data-active="true"] { background: var(--casulo-surface-muted); }
+.option:disabled { opacity: .42; cursor: not-allowed; }
+.check { flex: 0 0 auto; }
+@media (prefers-reduced-motion: reduce) { .trigger, .chevron, .option, .clear, .chip, .more { transition: none; } }
+
+:root .trigger :is(.chip, .more) { display: block; max-width: calc(100% - 5px); padding: 2px 8px; background: var(--casulo-v2-bg); color: var(--casulo-v2-ink); box-shadow: none; border: 1px solid var(--casulo-v2-border); }
+:root .option[aria-selected="true"] { color: var(--casulo-link-accent); }
+:root .option[data-active="true"] { background: var(--casulo-accent-soft); }
+:root .trigger[aria-expanded="true"] { border-color: var(--casulo-accent); }
+@media (pointer: coarse), (max-width: 640px) {
+  :root .field :is(.trigger, .option, .clear) { min-height: 44px; }
+  :root .control .clear { width: 44px; }
+  :root .hasClear .chevron { margin-left: 46px; }
+}
